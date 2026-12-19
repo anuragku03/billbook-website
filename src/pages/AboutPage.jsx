@@ -1,11 +1,78 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { Database, ShieldCheck, Smartphone, Users } from 'lucide-react'
+import {
+  ArrowRight,
+  Building2,
+  Database,
+  FileText,
+  Languages,
+  Layers,
+  Lock,
+  Mail,
+  ShieldCheck,
+  Smartphone,
+  Tag,
+  Users,
+  WifiOff,
+} from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { siteConfig } from '../data/siteConfig'
 
 export function AboutPage() {
   const { t } = useLanguage()
+
+  const principles = [
+    {
+      icon: WifiOff,
+      tone: 'green',
+      title: { en: 'Offline-First', hi: 'ऑफलाइन-फर्स्ट' },
+      desc: {
+        en: 'Core billing, udhaar, cashbook, and stock tools run smoothly on-device without waiting for mobile data or Wi-Fi.',
+        hi: 'मुख्य बिलिंग, उधार, कैशबुक और स्टॉक टूल्स बिना मोबाइल डेटा या Wi-Fi के फोन पर सुचारु रूप से चलते हैं।',
+      },
+    },
+    {
+      icon: Lock,
+      tone: 'amber',
+      title: { en: 'Merchant Privacy', hi: 'व्यापारी की गोपनीयता' },
+      desc: {
+        en: 'Business records stay inside local Room (SQLite) storage by default with optional 4-digit PIN lock and zero forced cloud sync.',
+        hi: 'आपका बिज़नेस डेटा डिफ़ॉल्ट रूप से लोकल Room (SQLite) स्टोरेज में रहता है—4-अंकों के PIN लॉक के साथ।',
+      },
+    },
+    {
+      icon: Languages,
+      tone: 'green',
+      title: { en: 'Indian Languages', hi: 'भारतीय भाषाएँ' },
+      desc: {
+        en: `Designed for local counters across India with support for ${siteConfig.supportedLanguagesCount} languages and familiar Hindi/English terms.`,
+        hi: `भारत भर के दुकानदारों के लिए ${siteConfig.supportedLanguagesCount} भाषाओं और सरल हिंदी/अंग्रेज़ी शब्दों के समर्थन के साथ डिज़ाइन किया गया।`,
+      },
+    },
+  ]
+
+  const details = [
+    {
+      icon: Smartphone,
+      label: { en: 'Application Name', hi: 'एप्लिकेशन नाम' },
+      value: siteConfig.brandName,
+    },
+    {
+      icon: Building2,
+      label: { en: 'Developer / Publisher', hi: 'डेवलपर / पब्लिशर' },
+      value: `${siteConfig.companyName} — ${siteConfig.developerName}`,
+    },
+    {
+      icon: Tag,
+      label: { en: 'Documentation Version', hi: 'डॉक्यूमेंटेशन संस्करण' },
+      value: `${siteConfig.appVersion} (${siteConfig.lastUpdated})`,
+    },
+    {
+      icon: Layers,
+      label: { en: 'Platform', hi: 'प्लेटफ़ॉर्म' },
+      value: 'Android (Kotlin + Jetpack Compose + Room)',
+    },
+  ]
 
   return (
     <>
@@ -23,7 +90,35 @@ export function AboutPage() {
       </section>
 
       <section className="section">
-        <div className="container" style={{ display: 'grid', gap: 24 }}>
+        <div className="container" style={{ display: 'grid', gap: 28 }}>
+          {/* 3-Column Principles Strip */}
+          <div>
+            <div className="section-header" style={{ marginBottom: 18 }}>
+              <h2>{t({ en: 'Core Product Principles', hi: 'हमारे मुख्य सिद्धांत' })}</h2>
+              <p>
+                {t({
+                  en: 'Every screen and workflow in the app is guided by three commitments to Indian merchants.',
+                  hi: 'ऐप की हर स्क्रीन और वर्कफ़्लो भारतीय दुकानदारों के प्रति तीन प्रतिबद्धताओं पर आधारित है।',
+                })}
+              </p>
+            </div>
+            <div className="grid-3">
+              {principles.map((item) => {
+                const Icon = item.icon
+                return (
+                  <article key={item.title.en} className="card">
+                    <div className={`icon-box${item.tone === 'amber' ? ' amber' : ''}`}>
+                      <Icon size={20} />
+                    </div>
+                    <h3>{t(item.title)}</h3>
+                    <p>{t(item.desc)}</p>
+                  </article>
+                )
+              })}
+            </div>
+          </div>
+
+          {/* 2x2 About Cards */}
           <div className="grid-2">
             <article className="card">
               <div className="icon-box"><Smartphone size={20} /></div>
@@ -70,35 +165,61 @@ export function AboutPage() {
             </article>
           </div>
 
+          {/* Upgraded Application & Publisher Details Card */}
           <div className="doc-block">
-            <h2>{t({ en: 'Application & Publisher Details', hi: 'एप्लिकेशन और पब्लिशर विवरण' })}</h2>
-            <div className="table-wrap" style={{ marginTop: 14 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 8 }}>
+              <div className="icon-box">
+                <Building2 size={20} />
+              </div>
+              <div>
+                <h2 style={{ marginBottom: 2 }}>
+                  {t({ en: 'Application & Publisher Details', hi: 'एप्लिकेशन और पब्लिशर विवरण' })}
+                </h2>
+                <p style={{ marginBottom: 0, fontSize: '0.9rem' }}>
+                  {t({
+                    en: 'Official metadata for this documentation portal and the Android app.',
+                    hi: 'इस डॉक्यूमेंटेशन पोर्टल और Android ऐप का आधिकारिक विवरण।',
+                  })}
+                </p>
+              </div>
+            </div>
+
+            <div className="table-wrap" style={{ marginTop: 18 }}>
               <table className="docs-table">
                 <tbody>
-                  <tr>
-                    <th>{t({ en: 'Application Name', hi: 'एप्लिकेशन नाम' })}</th>
-                    <td>{siteConfig.brandName}</td>
-                  </tr>
-                  <tr>
-                    <th>{t({ en: 'Developer / Publisher', hi: 'डेवलपर / पब्लिशर' })}</th>
-                    <td>{siteConfig.companyName} — {siteConfig.developerName}</td>
-                  </tr>
-                  <tr>
-                    <th>{t({ en: 'Documentation Version', hi: 'डॉक्यूमेंटेशन संस्करण' })}</th>
-                    <td>{siteConfig.appVersion} ({siteConfig.lastUpdated})</td>
-                  </tr>
-                  <tr>
-                    <th>{t({ en: 'Platform', hi: 'प्लेटफ़ॉर्म' })}</th>
-                    <td>Android (Kotlin + Jetpack Compose + Room)</td>
-                  </tr>
+                  {details.map((row) => {
+                    const Icon = row.icon
+                    return (
+                      <tr key={row.label.en}>
+                        <th style={{ width: '36%' }}>
+                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                            <Icon size={16} style={{ color: 'var(--trust-green)', flexShrink: 0 }} />
+                            <span>{t(row.label)}</span>
+                          </span>
+                        </th>
+                        <td style={{ color: 'var(--ink)', fontWeight: 500 }}>{row.value}</td>
+                      </tr>
+                    )
+                  })}
                 </tbody>
               </table>
             </div>
-            <div className="btn-row" style={{ marginTop: 18, marginBottom: 0 }}>
+
+            <div className="btn-row" style={{ marginTop: 22, marginBottom: 0 }}>
+              <Link to="/features" className="btn btn-secondary">
+                {t({ en: 'Explore Features', hi: 'फीचर्स देखें' })}
+                <ArrowRight size={16} />
+              </Link>
+              <Link to="/screens" className="btn btn-secondary">
+                <Smartphone size={16} />
+                {t({ en: 'Screens Guide', hi: 'स्क्रीन्स गाइड' })}
+              </Link>
               <Link to="/privacy-policy" className="btn btn-secondary">
-                {t({ en: 'Read Privacy Policy', hi: 'प्राइवेसी पॉलिसी पढ़ें' })}
+                <FileText size={16} />
+                {t({ en: 'Privacy Policy', hi: 'प्राइवेसी पॉलिसी' })}
               </Link>
               <Link to="/contact" className="btn btn-primary">
+                <Mail size={16} />
                 {t({ en: 'Contact Us', hi: 'संपर्क करें' })}
               </Link>
             </div>

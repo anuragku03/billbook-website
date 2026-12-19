@@ -1,6 +1,7 @@
-import React from 'react'
+import React, { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
+  ArrowRight,
   BarChart3,
   BellRing,
   CheckCircle2,
@@ -26,8 +27,54 @@ const iconMap = {
   sparkles: Sparkles,
 }
 
+const filterCategories = [
+  {
+    id: 'all',
+    label: { en: 'All Modules', hi: 'सभी मॉड्यूल' },
+    moduleIds: null,
+  },
+  {
+    id: 'ledger',
+    label: { en: 'Ledger & Recovery', hi: 'खाता और वसूली' },
+    moduleIds: ['parties-khata', 'collection-reminders'],
+  },
+  {
+    id: 'billing',
+    label: { en: 'Billing & Cash', hi: 'बिलिंग और कैश' },
+    moduleIds: ['billing-invoicing', 'cashbook'],
+  },
+  {
+    id: 'stock',
+    label: { en: 'Stock & Reports', hi: 'स्टॉक और रिपोर्ट' },
+    moduleIds: ['inventory-services', 'reports-gst'],
+  },
+  {
+    id: 'admin',
+    label: { en: 'Admin & Add-ons', hi: 'स्टाफ और ऐड-ऑन' },
+    moduleIds: ['staff-profile-security', 'addons-ecosystem'],
+  },
+]
+
+const relatedScreenMap = {
+  'parties-khata': { id: 'khata', label: { en: 'Khata & Party Ledger', hi: 'खाता और पार्टी लेज़र' } },
+  'collection-reminders': { id: 'collection', label: { en: 'Collection Hub', hi: 'कलेक्शन हब' } },
+  'billing-invoicing': { id: 'billing-voice', label: { en: 'Billing Cart & Voice', hi: 'बिलिंग कार्ट व वॉइस' } },
+  cashbook: { id: 'cashbook', label: { en: 'Cashbook (Galla)', hi: 'कैशबुक (गल्ला)' } },
+  'inventory-services': { id: 'stock-services', label: { en: 'Inventory & Services', hi: 'इन्वेंटरी और सर्विसेज़' } },
+  'reports-gst': { id: 'reports-gst', label: { en: 'Reports & GST Exports', hi: 'रिपोर्ट और GST एक्सपोर्ट' } },
+  'staff-profile-security': { id: 'more-staff-addons', label: { en: 'More & Settings', hi: 'मोर और सेटिंग्स' } },
+  'addons-ecosystem': { id: 'more-staff-addons', label: { en: 'Add-Ons & Endpoints', hi: 'ऐड-ऑन और सेटिंग्स' } },
+}
+
 export function FeaturesPage() {
   const { t } = useLanguage()
+  const [activeCategory, setActiveCategory] = useState('all')
+
+  const visibleGroups = useMemo(() => {
+    const category = filterCategories.find((c) => c.id === activeCategory)
+    if (!category || !category.moduleIds) return featureGroups
+    return featureGroups.filter((group) => category.moduleIds.includes(group.id))
+  }, [activeCategory])
 
   return (
     <>
@@ -58,12 +105,45 @@ export function FeaturesPage() {
             </span>
           </div>
 
-          <div className="grid-2">
-            {featureGroups.map((group) => {
-              const Icon = iconMap[group.icon] || Sparkles
+          <div
+            className="filter-bar"
+            role="tablist"
+            aria-label={t({ en: 'Filter feature modules', hi: 'फीचर मॉड्यूल फ़िल्टर करें' })}
+          >
+            {filterCategories.map((cat) => {
+              const count = cat.moduleIds ? cat.moduleIds.length : featureGroups.length
+              const isActive = activeCategory === cat.id
               return (
-                <article id={group.id} key={group.id} className="card">
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                <button
+                  key={cat.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  className={`filter-chip${isActive ? ' active' : ''}`}
+                  onClick={() => setActiveCategory(cat.id)}
+                >
+                  {t(cat.label)} ({count})
+                </button>
+              )
+            })}
+          </div>
+
+          <div className="grid-2">
+            {visibleGroups.map((group) => {
+              const Icon = iconMap[group.icon] || Sparkles
+              const relatedScreen = relatedScreenMap[group.id]
+              return (
+                <article
+                  id={group.id}
+                  key={group.id}
+                  className="card"
+                  style={{ position: 'relative', overflow: 'hidden', scrollMarginTop: 90 }}
+                >
+                  <span className="feature-card-num" aria-hidden="true">
+                    {group.number}
+                  </span>
+
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 12, position: 'relative' }}>
                     <div className="icon-box">
                       <Icon size={20} />
                     </div>
@@ -74,8 +154,8 @@ export function FeaturesPage() {
                       <h3>{t(group.title)}</h3>
                     </div>
                   </div>
-                  <p>{t(group.summary)}</p>
-                  <ul className="check-list" style={{ marginTop: 4 }}>
+                  <p style={{ position: 'relative' }}>{t(group.summary)}</p>
+                  <ul className="check-list" style={{ marginTop: 4, flex: 1, position: 'relative' }}>
                     {group.points.map((pt, i) => (
                       <li key={i}>
                         <CheckCircle2 size={16} />
@@ -83,15 +163,62 @@ export function FeaturesPage() {
                       </li>
                     ))}
                   </ul>
+                  {relatedScreen && (
+                    <div
+                      style={{
+                        marginTop: 8,
+                        paddingTop: 12,
+                        borderTop: '1px solid var(--border)',
+                        position: 'relative',
+                      }}
+                    >
+                      <Link
+                        to={`/screens#${relatedScreen.id}`}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: 6,
+                          fontSize: '0.88rem',
+                          fontWeight: 600,
+                          color: 'var(--trust-green-dark)',
+                        }}
+                      >
+                        <span>
+                          {t({ en: 'See related screen', hi: 'संबंधित स्क्रीन देखें' })}:{' '}
+                          {t(relatedScreen.label)}
+                        </span>
+                        <ArrowRight size={15} />
+                      </Link>
+                    </div>
+                  )}
                 </article>
               )
             })}
           </div>
 
-          <div className="card paper" style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
+          <div
+            className="card paper"
+            style={{
+              flexDirection: 'row',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 16,
+            }}
+          >
             <div>
-              <h3>{t({ en: 'Want to see how each screen looks and works?', hi: 'देखना चाहते हैं हर स्क्रीन कैसे काम करती है?' })}</h3>
-              <p>{t({ en: 'Read the screen-by-screen walkthrough or follow the step-by-step usage guide.', hi: 'स्क्रीन-दर-स्क्रीन गाइड या उपयोग गाइड पढ़ें।' })}</p>
+              <h3>
+                {t({
+                  en: 'Want to see how each screen looks and works?',
+                  hi: 'देखना चाहते हैं हर स्क्रीन कैसे काम करती है?',
+                })}
+              </h3>
+              <p>
+                {t({
+                  en: 'Read the screen-by-screen walkthrough or follow the step-by-step usage guide.',
+                  hi: 'स्क्रीन-दर-स्क्रीन गाइड या उपयोग गाइड पढ़ें।',
+                })}
+              </p>
             </div>
             <div className="btn-row" style={{ marginBottom: 0 }}>
               <Link to="/screens" className="btn btn-primary">

@@ -1,23 +1,40 @@
 import React, { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { Globe, Menu, X } from 'lucide-react'
+import {
+  ArrowRight,
+  ArrowUp,
+  BookOpen,
+  FileText,
+  Globe,
+  Home,
+  Info,
+  Layers,
+  Mail,
+  Menu,
+  ShieldCheck,
+  Smartphone,
+  X,
+} from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { siteConfig } from '../data/siteConfig'
 
 const navItems = [
-  { to: '/', label: { en: 'Home', hi: 'होम' } },
-  { to: '/features', label: { en: 'Features', hi: 'फीचर्स' } },
-  { to: '/screens', label: { en: 'Screens', hi: 'स्क्रीन्स' } },
-  { to: '/usage', label: { en: 'Usage Guide', hi: 'उपयोग गाइड' } },
-  { to: '/about', label: { en: 'About', hi: 'हमारे बारे में' } },
-  { to: '/privacy-policy', label: { en: 'Privacy', hi: 'प्राइवेसी' } },
-  { to: '/terms', label: { en: 'Terms', hi: 'नियम व शर्तें' } },
-  { to: '/contact', label: { en: 'Contact', hi: 'संपर्क' } },
+  { to: '/', label: { en: 'Home', hi: 'होम' }, icon: Home },
+  { to: '/features', label: { en: 'Features', hi: 'फीचर्स' }, icon: Layers },
+  { to: '/screens', label: { en: 'Screens', hi: 'स्क्रीन्स' }, icon: Smartphone },
+  { to: '/usage', label: { en: 'Usage Guide', hi: 'उपयोग गाइड' }, icon: BookOpen },
+  { to: '/about', label: { en: 'About', hi: 'हमारे बारे में' }, icon: Info },
+  { to: '/privacy-policy', label: { en: 'Privacy', hi: 'प्राइवेसी' }, icon: ShieldCheck },
+  { to: '/terms', label: { en: 'Terms', hi: 'नियम व शर्तें' }, icon: FileText },
+  { to: '/contact', label: { en: 'Contact', hi: 'संपर्क' }, icon: Mail },
 ]
 
 export function Layout({ children }) {
   const { lang, toggleLang, t } = useLanguage()
   const [menuOpen, setMenuOpen] = useState(false)
+  const [scrollProgress, setScrollProgress] = useState(0)
+  const [isScrolled, setIsScrolled] = useState(false)
+  const [showBackToTop, setShowBackToTop] = useState(false)
   const { pathname, hash } = useLocation()
 
   useEffect(() => {
@@ -32,13 +49,48 @@ export function Layout({ children }) {
     window.scrollTo(0, 0)
   }, [pathname, hash])
 
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight
+      const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0
+      setScrollProgress(progress)
+      setIsScrolled(scrollTop > 12)
+      setShowBackToTop(scrollTop > 400)
+    }
+
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    window.addEventListener('resize', handleScroll, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('resize', handleScroll)
+    }
+  }, [pathname])
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [menuOpen])
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   return (
     <div className="app-shell">
-      <header className="site-header">
+      <header className={`site-header${isScrolled ? ' scrolled' : ''}`}>
         <div className="container header-inner">
           <Link to="/" className="brand-link" aria-label={siteConfig.brandName}>
-            <span className="brand-badge">₹</span>
-            <span>{siteConfig.shortName}</span>
+            <span className="brand-badge" aria-hidden="true">₹</span>
+            <span className="brand-text-wrap">
+              <span>{siteConfig.shortName}</span>
+              <span className="brand-sub">{t({ en: 'Docs Hub', hi: 'डॉक्यूमेंटेशन' })}</span>
+            </span>
           </Link>
 
           <nav className="nav-links" aria-label="Main navigation">
@@ -77,27 +129,88 @@ export function Layout({ children }) {
           </div>
         </div>
 
+        <div
+          className="scroll-progress"
+          style={{ width: `${scrollProgress}%` }}
+          aria-hidden="true"
+        />
+
+        {menuOpen && (
+          <div
+            className="mobile-backdrop"
+            onClick={() => setMenuOpen(false)}
+            aria-hidden="true"
+          />
+        )}
+
         <nav className={`mobile-nav${menuOpen ? ' open' : ''}`} aria-label="Mobile navigation">
-          {navItems.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.to === '/'}
-              className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
-            >
-              {t(item.label)}
-            </NavLink>
-          ))}
+          {navItems.map((item) => {
+            const Icon = item.icon
+            return (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.to === '/'}
+                className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+              >
+                <Icon size={17} />
+                <span>{t(item.label)}</span>
+              </NavLink>
+            )
+          })}
         </nav>
       </header>
 
       <main className="main-content">{children}</main>
 
+      <button
+        type="button"
+        className={`back-to-top${showBackToTop ? ' visible' : ''}`}
+        onClick={scrollToTop}
+        aria-label={t({ en: 'Back to top', hi: 'ऊपर जाएं' })}
+        title={t({ en: 'Back to top', hi: 'ऊपर जाएं' })}
+      >
+        <ArrowUp size={18} />
+      </button>
+
       <footer className="site-footer">
         <div className="container">
+          <div className="footer-cta">
+            <div>
+              <div className="footer-cta-title">
+                {t({
+                  en: 'Explore the complete BillBook / KhataX guide',
+                  hi: 'BillBook / KhataX की पूरी गाइड देखें',
+                })}
+              </div>
+              <div className="footer-cta-sub">
+                {t({
+                  en: 'Quick links to product modules, privacy commitments, and official support.',
+                  hi: 'ऐप मॉड्यूल, प्राइवेसी जानकारी और आधिकारिक सहायता के लिए त्वरित लिंक।',
+                })}
+              </div>
+            </div>
+
+            <div className="footer-cta-links">
+              <Link to="/features" className="footer-pill-link primary">
+                {t({ en: 'Features', hi: 'फीचर्स' })}
+                <ArrowRight size={14} />
+              </Link>
+              <Link to="/privacy-policy" className="footer-pill-link">
+                {t({ en: 'Privacy Policy', hi: 'प्राइवेसी' })}
+              </Link>
+              <Link to="/contact" className="footer-pill-link">
+                {t({ en: 'Contact', hi: 'संपर्क' })}
+              </Link>
+            </div>
+          </div>
+
           <div className="footer-grid">
             <div>
-              <div className="footer-brand">{siteConfig.brandName}</div>
+              <div className="footer-brand">
+                <span className="brand-badge" style={{ width: 32, height: 32, fontSize: '0.98rem', borderRadius: 9 }} aria-hidden="true">₹</span>
+                <span>{siteConfig.brandName}</span>
+              </div>
               <p className="footer-muted">
                 {t({
                   en: 'Official documentation and information website for the BillBook / KhataX Android application. All billing, ledger, and inventory services operate inside the mobile app.',
