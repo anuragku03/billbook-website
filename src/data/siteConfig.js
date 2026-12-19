@@ -2,7 +2,6 @@
 export const siteConfig = {
   brandName: 'BillBook / KhataX',
   shortName: 'BillBook',
-  appPackage: 'com.aistudio.billbook.khatax',
   appVersion: '1.0.0',
   lastUpdated: 'December 2026',
   websiteUrl: 'https://billbook.example.com',

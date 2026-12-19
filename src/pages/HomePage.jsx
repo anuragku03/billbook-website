@@ -94,10 +94,6 @@ export function HomePage() {
                 </div>
               </div>
             </div>
-            <p style={{ fontSize: '0.84rem', color: 'var(--ink-muted)', margin: '14px 0 0' }}>
-              {t({ en: 'Android Package:', hi: 'Android पैकेज:' })}{' '}
-              <span className="code-chip">{siteConfig.appPackage}</span>
-            </p>
           </div>
         </div>
       </section>

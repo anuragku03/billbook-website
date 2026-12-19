@@ -136,7 +136,7 @@ export function Layout({ children }) {
 
           <div className="footer-bottom">
             <span>© {new Date().getFullYear()} {siteConfig.companyName}. {t({ en: 'All rights reserved.', hi: 'सर्वाधिकार सुरक्षित।' })}</span>
-            <span>{t({ en: 'Last updated:', hi: 'अंतिम अपडेट:' })} {siteConfig.lastUpdated} · App ID: {siteConfig.appPackage}</span>
+            <span>{t({ en: 'Last updated:', hi: 'अंतिम अपडेट:' })} {siteConfig.lastUpdated}</span>
           </div>
         </div>
       </footer>

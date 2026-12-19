@@ -80,10 +80,6 @@ export function AboutPage() {
                     <td>{siteConfig.brandName}</td>
                   </tr>
                   <tr>
-                    <th>{t({ en: 'Android Package ID', hi: 'Android पैकेज ID' })}</th>
-                    <td><span className="code-chip">{siteConfig.appPackage}</span></td>
-                  </tr>
-                  <tr>
                     <th>{t({ en: 'Developer / Publisher', hi: 'डेवलपर / पब्लिशर' })}</th>
                     <td>{siteConfig.companyName} — {siteConfig.developerName}</td>
                   </tr>

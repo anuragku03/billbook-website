@@ -98,7 +98,7 @@ export function ContactPage() {
             <ul className="check-list" style={{ marginTop: 10 }}>
               <li><span>• {t({ en: 'Include your Android version and BillBook app version (visible in More → Settings).', hi: 'अपना Android वर्ज़न और BillBook ऐप वर्ज़न शामिल करें।' })}</span></li>
               <li><span>• {t({ en: 'Never send sensitive PINs, passwords, or private customer ledgers over email or chat.', hi: 'ईमेल या चैट पर कभी भी अपना PIN, पासवर्ड या ग्राहकों का निजी डेटा न भेजें।' })}</span></li>
-              <li><span>• {t({ en: 'For privacy or data deletion requests, mention the app package ID:', hi: 'प्राइवेसी या डेटा डिलीट अनुरोध में यह पैकेज ID लिखें:' })} <span className="code-chip">{siteConfig.appPackage}</span></span></li>
+              <li><span>• {t({ en: 'For privacy or data deletion requests, mention your registered shop name and app version.', hi: 'प्राइवेसी या डेटा डिलीट अनुरोध में अपनी दुकान का नाम और ऐप वर्ज़न लिखें।' })}</span></li>
             </ul>
           </div>
         </div>

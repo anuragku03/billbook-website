@@ -17,8 +17,8 @@ export function PrivacyPolicyPage() {
           <h1>{t({ en: 'Privacy Policy', hi: 'प्राइवेसी पॉलिसी' })}</h1>
           <p>
             {t({
-              en: `This Privacy Policy explains how ${siteConfig.brandName} (${siteConfig.appPackage}) and this documentation website handle information.`,
-              hi: `यह प्राइवेसी पॉलिसी बताती है कि ${siteConfig.brandName} (${siteConfig.appPackage}) और यह डॉक्यूमेंटेशन वेबसाइट जानकारी का उपयोग कैसे करते हैं।`,
+              en: `This Privacy Policy explains how ${siteConfig.brandName} and this documentation website handle information.`,
+              hi: `यह प्राइवेसी पॉलिसी बताती है कि ${siteConfig.brandName} और यह डॉक्यूमेंटेशन वेबसाइट जानकारी का उपयोग कैसे करते हैं।`,
             })}
           </p>
         </div>
