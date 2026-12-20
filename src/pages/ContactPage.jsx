@@ -4,7 +4,6 @@ import {
   CheckCircle2,
   Clock,
   Copy,
-  Globe,
   Info,
   Mail,
   MapPin,
@@ -196,29 +195,6 @@ export function ContactPage() {
               <h3>{t({ en: 'Support Hours', hi: 'सहायता समय' })}</h3>
               <p>{t(siteConfig.supportHours)}</p>
             </article>
-          </div>
-
-          {/* Official Links Card */}
-          <div className="doc-block" style={{ padding: '20px 26px' }}>
-            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                <div className="icon-box amber"><Globe size={20} /></div>
-                <div>
-                  <h3 style={{ marginBottom: 2 }}>{t({ en: 'Official Links', hi: 'आधिकारिक लिंक' })}</h3>
-                  <p style={{ marginBottom: 0, fontSize: '0.88rem' }}>
-                    {t({ en: 'Source repositories and public documentation portals.', hi: 'सोर्स रिपॉज़िटरी और आधिकारिक डॉक्यूमेंटेशन पोर्टल।' })}
-                  </p>
-                </div>
-              </div>
-              <div className="btn-row" style={{ marginBottom: 0 }}>
-                <a href={siteConfig.social.github} target="_blank" rel="noreferrer" className="btn btn-secondary">
-                  {t({ en: 'App Repository →', hi: 'ऐप रिपॉज़िटरी →' })}
-                </a>
-                <a href={siteConfig.social.websiteRepo} target="_blank" rel="noreferrer" className="btn btn-secondary">
-                  {t({ en: 'Website Repository →', hi: 'वेबसाइट रिपॉज़िटरी →' })}
-                </a>
-              </div>
-            </div>
           </div>
 
           {/* Quick Inquiry Checklist */}
