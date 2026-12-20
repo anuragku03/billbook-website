@@ -80,27 +80,110 @@ export function HomePage() {
             </div>
           </div>
 
-          <div className="hero-3d-stage">
-            <div className="hero-float-chip top">
-              <WifiOff size={15} style={{ color: 'var(--trust-green)' }} />
-              <span>{t({ en: '100% Offline Ready', hi: '100% ऑफलाइन तैयार' })}</span>
-            </div>
+          <div className="hero-3d-stage hero-device-stage">
+            <TiltCard className="hero-device-tilt" maxTilt={8} glare={false}>
+              {/* Back floating card: GST Invoice preview */}
+              <div className="hero-float-card hero-float-invoice" aria-hidden="true">
+                <div className="hfc-head">
+                  <span className="hfc-dot green" />
+                  <span>{t({ en: 'GST Invoice #108', hi: 'GST बिल #108' })}</span>
+                </div>
+                <div className="hfc-row">
+                  <span>{t({ en: 'Subtotal', hi: 'कुल राशि' })}</span>
+                  <strong>₹1,050</strong>
+                </div>
+                <div className="hfc-row muted">
+                  <span>{t({ en: 'GST (18%)', hi: 'GST (18%)' })}</span>
+                  <span>₹190</span>
+                </div>
+                <div className="hfc-total">
+                  <span>{t({ en: 'Total', hi: 'टोटल' })}</span>
+                  <strong>₹1,240</strong>
+                </div>
+              </div>
 
-            <TiltCard className="hero-3d-card" maxTilt={7}>
-              <img
-                src="/assets/hero-3d.jpg"
-                alt={t({
-                  en: '3D illustration of BillBook / KhataX mobile billing app with floating charts and rupee coin',
-                  hi: 'BillBook / KhataX मोबाइल बिलिंग ऐप का 3D इलस्ट्रेशन',
-                })}
-                className="hero-3d-img"
-              />
+              {/* Front center: Crisp authentic Android phone UI */}
+              <div className="hero-phone" aria-label={t({ en: 'BillBook mobile app interface preview', hi: 'BillBook मोबाइल ऐप इंटरफेस प्रीव्यू' })}>
+                <div className="hero-phone-speaker" />
+                <div className="hero-phone-screen">
+                  <div className="hp-status">
+                    <span>9:41</span>
+                    <span className="hp-offline-dot">● {t({ en: 'Offline', hi: 'ऑफलाइन' })}</span>
+                  </div>
+
+                  <div className="hp-topbar">
+                    <div>
+                      <div className="hp-shop">{t({ en: 'Shree Kirana Store ▾', hi: 'श्री किराना स्टोर ▾' })}</div>
+                      <div className="hp-shop-sub">{t({ en: 'Counter Dashboard', hi: 'काउंटर डैशबोर्ड' })}</div>
+                    </div>
+                    <span className="hp-avatar">₹</span>
+                  </div>
+
+                  <div className="hp-kpi-card">
+                    <div className="hp-kpi-label">{t({ en: "Today's Sales", hi: 'आज की बिक्री' })}</div>
+                    <div className="hp-kpi-value">₹18,450</div>
+                    <div className="hp-split">
+                      <div className="hp-split-box cash">
+                        <span>{t({ en: 'Cash', hi: 'नकद' })}</span>
+                        <strong>₹12,200</strong>
+                      </div>
+                      <div className="hp-split-box online">
+                        <span>{t({ en: 'Online / UPI', hi: 'ऑनलाइन / UPI' })}</span>
+                        <strong>₹6,250</strong>
+                      </div>
+                    </div>
+                    <div className="hp-bars" aria-hidden="true">
+                      <span style={{ height: '38%' }} />
+                      <span style={{ height: '62%' }} />
+                      <span style={{ height: '48%' }} />
+                      <span style={{ height: '84%' }} />
+                      <span style={{ height: '68%' }} />
+                      <span style={{ height: '94%' }} className="active" />
+                    </div>
+                  </div>
+
+                  <div className="hp-actions">
+                    <div className="hp-act primary">{t({ en: '+ Bill', hi: '+ बिल' })}</div>
+                    <div className="hp-act">{t({ en: 'Voice', hi: 'बोलकर' })}</div>
+                    <div className="hp-act">{t({ en: 'Khata', hi: 'खाता' })}</div>
+                  </div>
+
+                  <div className="hp-list">
+                    <div className="hp-list-title">{t({ en: 'Recent Entries', hi: 'हाल की एंट्री' })}</div>
+                    <div className="hp-item">
+                      <div>
+                        <strong>{t({ en: 'Sale Bill #108', hi: 'सेल बिल #108' })}</strong>
+                        <span>{t({ en: 'Cash · Auto-synced', hi: 'नकद · ऑटो-सिंक' })}</span>
+                      </div>
+                      <span className="hp-amt green">+₹1,240</span>
+                    </div>
+                    <div className="hp-item">
+                      <div>
+                        <strong>{t({ en: 'Ramesh Traders', hi: 'रमेश ट्रेडर्स' })}</strong>
+                        <span>{t({ en: 'Udhaar · Reminder set', hi: 'उधार · रिमाइंडर सेट' })}</span>
+                      </div>
+                      <span className="hp-amt red">₹3,500</span>
+                    </div>
+                  </div>
+
+                  <div className="hp-bottom-nav" aria-hidden="true">
+                    <span className="active">{t({ en: 'Home', hi: 'होम' })}</span>
+                    <span>{t({ en: 'Bills', hi: 'बिल' })}</span>
+                    <span>{t({ en: 'Khata', hi: 'खाता' })}</span>
+                    <span>{t({ en: 'Items', hi: 'आइटम' })}</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Front floating status toast */}
+              <div className="hero-float-card hero-float-toast" aria-hidden="true">
+                <span className="hft-check">✓</span>
+                <div>
+                  <strong>{t({ en: 'Payment Synced', hi: 'पेमेंट सिंक हो गया' })}</strong>
+                  <span>{t({ en: 'Cashbook & Stock updated', hi: 'कैशबुक व स्टॉक अपडेट' })}</span>
+                </div>
+              </div>
             </TiltCard>
-
-            <div className="hero-float-chip bottom">
-              <Sparkles size={15} />
-              <span>{t({ en: 'GST · Khata · Thermal Print', hi: 'GST · खाता · थर्मल प्रिंट' })}</span>
-            </div>
           </div>
         </div>
       </section>
