@@ -35,6 +35,7 @@ export function Layout({ children }) {
   const [scrollProgress, setScrollProgress] = useState(0)
   const [isScrolled, setIsScrolled] = useState(false)
   const [showBackToTop, setShowBackToTop] = useState(false)
+  const [nearFooter, setNearFooter] = useState(false)
   const { pathname, hash } = useLocation()
 
   useEffect(() => {
@@ -57,6 +58,7 @@ export function Layout({ children }) {
       setScrollProgress(progress)
       setIsScrolled(scrollTop > 12)
       setShowBackToTop(scrollTop > 400)
+      setNearFooter(docHeight > 0 && docHeight - scrollTop < 220)
     }
 
     handleScroll()
@@ -88,7 +90,7 @@ export function Layout({ children }) {
           <Link to="/" className="brand-link" aria-label={siteConfig.brandName}>
             <span className="brand-badge" aria-hidden="true">₹</span>
             <span className="brand-text-wrap">
-              <span>{siteConfig.shortName}</span>
+              <span className="brand-name">{siteConfig.shortName}</span>
               <span className="brand-sub">{t({ en: 'Docs Hub', hi: 'डॉक्यूमेंटेशन' })}</span>
             </span>
           </Link>
@@ -165,7 +167,7 @@ export function Layout({ children }) {
 
       <button
         type="button"
-        className={`back-to-top${showBackToTop ? ' visible' : ''}`}
+        className={`back-to-top${showBackToTop ? ' visible' : ''}${nearFooter ? ' over-footer' : ''}`}
         onClick={scrollToTop}
         aria-label={t({ en: 'Back to top', hi: 'ऊपर जाएं' })}
         title={t({ en: 'Back to top', hi: 'ऊपर जाएं' })}
@@ -207,7 +209,7 @@ export function Layout({ children }) {
 
           <div className="footer-grid">
             <div>
-              <div className="footer-brand">
+              <div className="footer-brand" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
                 <span className="brand-badge" style={{ width: 32, height: 32, fontSize: '0.98rem', borderRadius: 9 }} aria-hidden="true">₹</span>
                 <span>{siteConfig.brandName}</span>
               </div>

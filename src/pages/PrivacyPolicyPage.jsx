@@ -8,6 +8,7 @@ import {
 } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { siteConfig } from '../data/siteConfig'
+import { TiltCard } from '../components/TiltCard'
 
 const sections = [
   { id: 'local-first', num: '01', label: { en: '1. Local-First Data', hi: '1. लोकल-फर्स्ट डेटा' } },
@@ -114,12 +115,28 @@ export function PrivacyPolicyPage() {
         <div className="docs-content">
           {/* At a Glance — Key Privacy Promises */}
           <section className="doc-block" aria-label={t({ en: 'At a glance privacy promises', hi: 'प्रमुख गोपनीयता वादे' })}>
-            <div className="doc-meta">
-              <span className="tag green">{t({ en: 'At a Glance', hi: 'एक नज़र में' })}</span>
+            <div className="showcase-split" style={{ marginBottom: 20, gap: 24 }}>
+              <div>
+                <div className="doc-meta">
+                  <span className="tag green">{t({ en: 'At a Glance', hi: 'एक नज़र में' })}</span>
+                </div>
+                <h2 style={{ marginBottom: 8 }}>
+                  {t({ en: 'Key Privacy Promises', hi: 'प्रमुख गोपनीयता वादे' })}
+                </h2>
+                <p style={{ marginBottom: 0 }}>
+                  {t({
+                    en: 'Built offline-first so your business records stay private on your device under your full control.',
+                    hi: 'ऑफलाइन-फर्स्ट आर्किटेक्चर ताकि आपके व्यापार का डेटा आपके अपने डिवाइस में सुरक्षित रहे।',
+                  })}
+                </p>
+              </div>
+              <TiltCard className="art-3d-frame" maxTilt={6} style={{ maxWidth: 260, justifySelf: 'end', width: '100%' }}>
+                <img
+                  src="/assets/security-3d.jpg"
+                  alt={t({ en: '3D frosted emerald security shield', hi: '3D सुरक्षा शील्ड और पैडलॉक' })}
+                />
+              </TiltCard>
             </div>
-            <h2 style={{ marginBottom: 14 }}>
-              {t({ en: 'At a Glance — Key Privacy Promises', hi: 'एक नज़र में — प्रमुख गोपनीयता वादे' })}
-            </h2>
             <div className="grid-3">
               {promises.map((item) => {
                 const Icon = item.icon

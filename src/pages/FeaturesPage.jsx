@@ -5,7 +5,6 @@ import {
   BarChart3,
   BellRing,
   CheckCircle2,
-  Info,
   Package,
   ReceiptText,
   ShieldCheck,
@@ -15,6 +14,7 @@ import {
 } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { featureGroups } from '../data/content'
+import { TiltCard } from '../components/TiltCard'
 
 const iconMap = {
   users: Users,
@@ -95,14 +95,25 @@ export function FeaturesPage() {
 
       <section className="section">
         <div className="container" style={{ display: 'grid', gap: 22 }}>
-          <div className="info-banner">
-            <Info size={18} style={{ flexShrink: 0, marginTop: 2 }} />
-            <span>
-              {t({
-                en: 'Core billing, khata, cashbook, inventory, and reporting run offline inside the Android app. Optional integrations (Cloud Backup, Staff access, SMS gateway, and Add-ons) support configurable endpoints with automatic local fallback.',
-                hi: 'मुख्य बिलिंग, खाता, कैशबुक, इन्वेंटरी और रिपोर्ट ऐप के अंदर ऑफलाइन चलते हैं। वैकल्पिक इंटीग्रेशन (क्लाउड बैकअप, स्टाफ एक्सेस, SMS, ऐड-ऑन) लोकल फ़ॉलबैक के साथ कॉन्फ़िगरेबल हैं।',
-              })}
-            </span>
+          <div className="showcase-split" style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 'var(--radius-lg)', padding: '26px', boxShadow: 'var(--shadow-sm)' }}>
+            <div>
+              <span className="pill amber">{t({ en: 'Built for Real Shops', hi: 'असली दुकानों के लिए' })}</span>
+              <h2 style={{ fontSize: 'clamp(1.35rem, 2.4vw, 1.85rem)', marginBottom: 10 }}>
+                {t({ en: '8 Integrated Offline-First Modules', hi: '8 एकीकृत ऑफलाइन-फर्स्ट मॉड्यूल' })}
+              </h2>
+              <p style={{ color: 'var(--ink-secondary)', marginBottom: 0 }}>
+                {t({
+                  en: 'Core billing, khata, cashbook, inventory, and reporting run offline inside the Android app. Optional integrations (Cloud Backup, Staff access, SMS gateway, and Add-ons) support configurable endpoints with automatic local fallback.',
+                  hi: 'मुख्य बिलिंग, खाता, कैशबुक, इन्वेंटरी और रिपोर्ट ऐप के अंदर ऑफलाइन चलते हैं। वैकल्पिक इंटीग्रेशन (क्लाउड बैकअप, स्टाफ एक्सेस, SMS, ऐड-ऑन) लोकल फ़ॉलबैक के साथ कॉन्फ़िगरेबल हैं।',
+                })}
+              </p>
+            </div>
+            <TiltCard className="art-3d-frame" maxTilt={6} style={{ maxWidth: 380, justifySelf: 'end', width: '100%' }}>
+              <img
+                src="/assets/billing-3d.jpg"
+                alt={t({ en: '3D billing printer and invoice graphic', hi: '3D बिलिंग प्रिंटर और इनवॉइस ग्राफिक' })}
+              />
+            </TiltCard>
           </div>
 
           <div

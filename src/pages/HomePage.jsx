@@ -2,183 +2,31 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
-  BarChart3,
-  BellRing,
   BookOpen,
+  CheckCircle2,
   FileText,
   Info,
+  Lock,
   Mail,
-  Mic,
-  Package,
-  QrCode,
-  ReceiptText,
   ShieldCheck,
   Smartphone,
   Sparkles,
-  Users,
-  Wallet,
   WifiOff,
 } from 'lucide-react'
 import { useLanguage } from '../context/LanguageContext'
 import { siteConfig } from '../data/siteConfig'
+import { TiltCard } from '../components/TiltCard'
+import { Reveal } from '../components/Reveal'
 
-const quickModules = [
-  {
-    id: 'parties-khata',
-    num: '01',
-    icon: Users,
-    label: { en: 'Parties & Khata', hi: 'पार्टी और खाता' },
-  },
-  {
-    id: 'collection-reminders',
-    num: '02',
-    icon: BellRing,
-    label: { en: 'Collection & QR', hi: 'कलेक्शन और QR' },
-  },
-  {
-    id: 'billing-invoicing',
-    num: '03',
-    icon: ReceiptText,
-    label: { en: 'GST Billing', hi: 'GST बिलिंग' },
-  },
-  {
-    id: 'cashbook',
-    num: '04',
-    icon: Wallet,
-    label: { en: 'Cashbook (Galla)', hi: 'कैशबुक (गल्ला)' },
-  },
-  {
-    id: 'inventory-services',
-    num: '05',
-    icon: Package,
-    label: { en: 'Stock & Services', hi: 'स्टॉक और सेवाएं' },
-  },
-  {
-    id: 'reports-gst',
-    num: '06',
-    icon: BarChart3,
-    label: { en: 'Reports & GSTR', hi: 'रिपोर्ट और GSTR' },
-  },
-  {
-    id: 'staff-profile-security',
-    num: '07',
-    icon: ShieldCheck,
-    label: { en: 'Staff & Security', hi: 'स्टाफ और सुरक्षा' },
-  },
-  {
-    id: 'addons-ecosystem',
-    num: '08',
-    icon: Sparkles,
-    label: { en: 'Add-Ons', hi: 'ऐड-ऑन' },
-  },
-]
-
-const docCards = [
-  {
-    to: '/features',
-    icon: Sparkles,
-    tone: 'green',
-    title: { en: 'Features & Services', hi: 'फीचर्स और सेवाएं' },
-    text: {
-      en: 'Complete list of all 8 service modules provided inside the mobile application.',
-      hi: 'मोबाइल ऐप में दी जाने वाली सभी 8 सेवाओं की पूरी सूची।',
-    },
-    cta: { en: 'Explore modules', hi: 'मॉड्यूल देखें' },
-  },
-  {
-    to: '/screens',
-    icon: Smartphone,
-    tone: 'green',
-    title: { en: 'Screens Guide', hi: 'स्क्रीन्स गाइड' },
-    text: {
-      en: 'Screen-by-screen walkthrough of Onboarding, Home, Bills, Khata, Cashbook, Stock, and Reports.',
-      hi: 'ऐप की हर स्क्रीन का विस्तार से परिचय और मुख्य बटन।',
-    },
-    cta: { en: 'View 13 screens', hi: '13 स्क्रीन्स देखें' },
-  },
-  {
-    to: '/usage',
-    icon: BookOpen,
-    tone: 'green',
-    title: { en: 'Usage Guide & FAQ', hi: 'उपयोग गाइड और FAQ' },
-    text: {
-      en: 'Step-by-step instructions from first-time setup to daily Day Close and backups.',
-      hi: 'पहले सेटअप से लेकर रोज़ के डे-क्लोज़ और बैकअप तक की गाइड।',
-    },
-    cta: { en: 'Read guide', hi: 'गाइड पढ़ें' },
-  },
-  {
-    to: '/about',
-    icon: Info,
-    tone: 'amber',
-    title: { en: 'About BillBook', hi: 'BillBook के बारे में' },
-    text: {
-      en: 'Our mission, who the app is designed for, and how offline-first storage works.',
-      hi: 'हमारा उद्देश्य, किसके लिए बना है और ऑफलाइन-फर्स्ट आर्किटेक्चर।',
-    },
-    cta: { en: 'Learn more', hi: 'अधिक जानें' },
-  },
-  {
-    to: '/privacy-policy',
-    icon: ShieldCheck,
-    tone: 'amber',
-    title: { en: 'Privacy Policy & Terms', hi: 'प्राइवेसी पॉलिसी और नियम' },
-    text: {
-      en: 'Transparent explanation of local data storage, permissions, and user controls.',
-      hi: 'लोकल डेटा स्टोरेज, अनुमतियों और सुरक्षा की पूरी जानकारी।',
-    },
-    cta: { en: 'Review policy', hi: 'पॉलिसी देखें' },
-  },
-  {
-    to: '/contact',
-    icon: Mail,
-    tone: 'amber',
-    title: { en: 'Official Contact', hi: 'आधिकारिक संपर्क' },
-    text: {
-      en: 'Official support email, phone number, support hours, and inquiry guidelines.',
-      hi: 'सपोर्ट ईमेल, फोन नंबर, समय और संपर्क विवरण।',
-    },
-    cta: { en: 'Contact team', hi: 'संपर्क करें' },
-  },
-]
-
-const counterHighlights = [
-  {
-    icon: WifiOff,
-    badge: { en: 'Zero Signal OK', hi: 'बिना नेटवर्क' },
-    title: { en: 'Works Offline', hi: 'बिना इंटरनेट काम करे' },
-    text: {
-      en: 'Local Room database keeps billing and ledgers instant even when mobile data is off.',
-      hi: 'लोकल Room डेटाबेस से नेटवर्क के बिना भी बिलिंग और खाता तुरंत चलता है।',
-    },
-  },
-  {
-    icon: FileText,
-    badge: { en: '3 Formats', hi: '3 फॉर्मेट' },
-    title: { en: 'GST & Non-GST', hi: 'GST और Non-GST' },
-    text: {
-      en: 'Switch bill types, print 2-inch thermal receipts via Bluetooth, and export GSTR JSON.',
-      hi: 'बिल प्रकार बदलें, 2-इंच ब्लूटूथ थर्मल प्रिंट और GSTR JSON एक्सपोर्ट करें।',
-    },
-  },
-  {
-    icon: ShieldCheck,
-    badge: { en: 'PIN + Backup', hi: 'PIN + बैकअप' },
-    title: { en: 'Data Ownership', hi: 'आपका डेटा आपके पास' },
-    text: {
-      en: 'Export JSON backups anytime, restore from Recycle Bin, and lock the app with a 4-digit PIN.',
-      hi: 'कभी भी JSON बैकअप लें, रीसायकल बिन से रिकवर करें और 4-अंकों का PIN लॉक लगाएं।',
-    },
-  },
-  {
-    icon: Sparkles,
-    badge: { en: 'Hindi + English', hi: 'हिंदी + English' },
-    title: { en: 'Voice & OCR', hi: 'बोलकर बिल व OCR' },
-    text: {
-      en: 'Draft sale bills by speaking or scan supplier purchase bills with on-device OCR review.',
-      hi: 'बोलकर बिल बनाएं या सप्लायर के खरीद बिल को ऑन-डिवाइस OCR से स्कैन करें।',
-    },
-  },
+const moduleLinks = [
+  { num: '01', id: 'parties-khata', label: { en: 'Parties & Khata', hi: 'पार्टी और खाता' } },
+  { num: '02', id: 'collection-reminders', label: { en: 'Reminders', hi: 'रिमाइंडर' } },
+  { num: '03', id: 'billing-invoicing', label: { en: 'Billing & GST', hi: 'बिलिंग व GST' } },
+  { num: '04', id: 'cashbook', label: { en: 'Cashbook', hi: 'कैशबुक' } },
+  { num: '05', id: 'inventory-services', label: { en: 'Inventory', hi: 'इन्वेंटरी' } },
+  { num: '06', id: 'reports-gst', label: { en: 'Reports', hi: 'रिपोर्ट्स' } },
+  { num: '07', id: 'staff-profile-security', label: { en: 'Staff & Security', hi: 'स्टाफ व सुरक्षा' } },
+  { num: '08', id: 'addons-ecosystem', label: { en: 'Add-Ons', hi: 'ऐड-ऑन' } },
 ]
 
 export function HomePage() {
@@ -186,10 +34,11 @@ export function HomePage() {
 
   return (
     <>
+      {/* Flagship Deep Emerald 3D Hero */}
       <section className="hero">
         <div className="container hero-grid">
           <div>
-            <span className="pill">
+            <span className="pill dark">
               <WifiOff size={14} />
               {t({
                 en: 'Offline-First Android App Documentation',
@@ -197,359 +46,354 @@ export function HomePage() {
               })}
             </span>
             <h1>
-              {t({
-                en: 'Everything you need to know about BillBook / KhataX',
-                hi: 'BillBook / KhataX ऐप की पूरी आधिकारिक जानकारी',
-              })}
+              {t({ en: 'Built for modern ', hi: 'भारतीय दुकानों का ' })}
+              <span className="hero-gradient-text">
+                {t({ en: 'Indian merchants.', hi: 'आधुनिक बिलिंग साथी।' })}
+              </span>
             </h1>
             <p className="hero-subtitle">
               {t({
-                en: 'BillBook / KhataX is an offline-first billing, GST invoicing, digital bahi-khata, cashbook, inventory, and reporting app built for Indian merchants. This website documents every feature, screen, usage workflow, privacy practice, and official contact channel.',
-                hi: 'BillBook / KhataX भारतीय दुकानदारों के लिए बनाया गया ऑफलाइन-फर्स्ट बिलिंग, GST इनवॉइसिंग, डिजिटल बही-खाता, कैशबुक, इन्वेंटरी और रिपोर्टिंग ऐप है। यह वेबसाइट ऐप के सभी फीचर्स, स्क्रीन्स, उपयोग विधि, प्राइवेसी पॉलिसी और आधिकारिक संपर्क की जानकारी देती है।',
+                en: 'BillBook / KhataX combines GST invoicing, digital bahi-khata, cashbook, inventory, and CA-ready reports inside one fast offline-first Android app. Explore every feature, screen, privacy commitment, and official contact detail here.',
+                hi: 'BillBook / KhataX एक तेज़ ऑफलाइन-फर्स्ट Android ऐप में GST इनवॉइसिंग, डिजिटल बही-खाता, कैशबुक, इन्वेंटरी और CA-रेडी रिपोर्ट्स लाता है। यहाँ हर फीचर, स्क्रीन, प्राइवेसी पॉलिसी और आधिकारिक संपर्क की पूरी जानकारी पढ़ें।',
               })}
             </p>
             <div className="btn-row">
-              <Link to="/features" className="btn btn-primary">
+              <Link to="/features" className="btn btn-glow">
                 {t({ en: 'Explore Features', hi: 'फीचर्स देखें' })}
                 <ArrowRight size={17} />
               </Link>
-              <Link to="/screens" className="btn btn-secondary">
+              <Link to="/screens" className="btn btn-ghost-dark">
                 {t({ en: 'Screens Guide', hi: 'स्क्रीन्स गाइड' })}
               </Link>
-              <Link to="/privacy-policy" className="btn btn-secondary">
+              <Link to="/privacy-policy" className="btn btn-ghost-dark">
                 {t({ en: 'Privacy Policy', hi: 'प्राइवेसी पॉलिसी' })}
               </Link>
             </div>
-            <div className="info-banner">
-              <Info size={18} style={{ flexShrink: 0, marginTop: 2 }} />
+            <div className="info-banner dark">
+              <Info size={18} style={{ flexShrink: 0, marginTop: 2, color: '#6ee7b7' }} />
               <span>
                 {t({
-                  en: 'Information Only: No billing, accounting, or payment service runs on this website. All merchant tools work exclusively inside the BillBook / KhataX Android application.',
-                  hi: 'केवल जानकारी के लिए: इस वेबसाइट पर कोई बिलिंग, खाता या पेमेंट सेवा नहीं चलाई जाती। सभी सेवाएं केवल BillBook / KhataX Android ऐप के अंदर उपलब्ध हैं।',
+                  en: 'Official Information Portal: No billing, ledger, or payment service runs on this website. All merchant tools operate strictly inside the BillBook / KhataX Android app.',
+                  hi: 'आधिकारिक जानकारी पोर्टल: इस वेबसाइट पर कोई बिलिंग, खाता या पेमेंट सेवा नहीं चलती। सभी सेवाएं केवल BillBook / KhataX Android ऐप के अंदर उपलब्ध हैं।',
                 })}
               </span>
             </div>
           </div>
 
-          <div className="hero-showcase" aria-label="BillBook overview and app statistics">
-            <div className="phone-frame-lg" aria-hidden="true">
-              <div className="phone-notch" />
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  fontSize: '0.68rem',
-                  color: 'var(--ink-muted)',
-                  marginBottom: 8,
-                  padding: '0 2px',
-                  fontWeight: 600,
-                }}
-              >
-                <span>09:41</span>
-                <span
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: 4,
-                    background: 'var(--trust-green-soft)',
-                    color: 'var(--trust-green-dark)',
-                    padding: '2px 7px',
-                    borderRadius: 999,
-                    fontSize: '0.64rem',
-                  }}
-                >
-                  <WifiOff size={10} />
-                  {t({ en: 'Offline Ready', hi: 'ऑफलाइन रेडी' })}
-                </span>
-              </div>
-
-              <div className="phone-bar">
-                <span>{t({ en: 'Shree Kirana Store ▾', hi: 'श्री किराना स्टोर ▾' })}</span>
-                <span>₹</span>
-              </div>
-
-              <div
-                style={{
-                  background: 'var(--surface)',
-                  border: '1px solid var(--border)',
-                  borderRadius: 10,
-                  padding: '10px 11px',
-                  marginBottom: 8,
-                }}
-              >
-                <div
-                  style={{
-                    fontSize: '0.68rem',
-                    color: 'var(--ink-muted)',
-                    fontWeight: 600,
-                    marginBottom: 2,
-                  }}
-                >
-                  {t({ en: 'Today’s Sales (Sample Preview)', hi: 'आज की बिक्री (सैंपल प्रीव्यू)' })}
-                </div>
-                <div
-                  style={{
-                    fontSize: '1.25rem',
-                    fontWeight: 800,
-                    color: 'var(--trust-green-dark)',
-                    letterSpacing: '-0.02em',
-                    marginBottom: 8,
-                  }}
-                >
-                  ₹12,450
-                </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 6 }}>
-                  <div
-                    style={{
-                      background: 'var(--trust-green-soft)',
-                      color: 'var(--on-trust-green-soft)',
-                      borderRadius: 7,
-                      padding: '5px 8px',
-                      fontSize: '0.68rem',
-                    }}
-                  >
-                    <div style={{ opacity: 0.8 }}>{t({ en: 'Cash', hi: 'नकद' })}</div>
-                    <strong>₹8,200</strong>
-                  </div>
-                  <div
-                    style={{
-                      background: 'var(--amber-soft)',
-                      color: '#451a03',
-                      borderRadius: 7,
-                      padding: '5px 8px',
-                      fontSize: '0.68rem',
-                    }}
-                  >
-                    <div style={{ opacity: 0.8 }}>{t({ en: 'Online / UPI', hi: 'ऑनलाइन / UPI' })}</div>
-                    <strong>₹4,250</strong>
-                  </div>
-                </div>
-              </div>
-
-              <div
-                style={{
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  gap: 5,
-                  marginBottom: 4,
-                }}
-              >
-                <span className="tag green" style={{ fontSize: '0.64rem', padding: '3px 7px', gap: 4 }}>
-                  <ReceiptText size={10} />
-                  {t({ en: 'New Bill', hi: 'नया बिल' })}
-                </span>
-                <span className="tag" style={{ fontSize: '0.64rem', padding: '3px 7px', gap: 4 }}>
-                  <Mic size={10} />
-                  {t({ en: 'Voice', hi: 'वॉइस' })}
-                </span>
-                <span className="tag" style={{ fontSize: '0.64rem', padding: '3px 7px', gap: 4 }}>
-                  <QrCode size={10} />
-                  {t({ en: 'UPI QR', hi: 'UPI QR' })}
-                </span>
-              </div>
+          <div className="hero-3d-stage">
+            <div className="hero-float-chip top">
+              <WifiOff size={15} style={{ color: 'var(--trust-green)' }} />
+              <span>{t({ en: '100% Offline Ready', hi: '100% ऑफलाइन तैयार' })}</span>
             </div>
 
-            <div className="hero-card">
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  marginBottom: 12,
-                }}
-              >
-                <h3 style={{ marginBottom: 0 }}>
-                  {t({ en: 'At a Glance', hi: 'एक नज़र में' })}
-                </h3>
-                <span className="tag green" style={{ fontSize: '0.72rem' }}>
-                  {t({ en: 'Android App', hi: 'Android ऐप' })}
-                </span>
-              </div>
-              <div className="stat-grid">
-                <div className="stat-box">
-                  <div className="stat-value">8</div>
-                  <div className="stat-label">
-                    {t({ en: 'Core Feature Modules', hi: 'मुख्य फीचर मॉड्यूल' })}
-                  </div>
-                </div>
-                <div className="stat-box">
-                  <div className="stat-value">13+</div>
-                  <div className="stat-label">
-                    {t({ en: 'Documented App Screens', hi: 'डॉक्यूमेंटेड ऐप स्क्रीन्स' })}
-                  </div>
-                </div>
-                <div className="stat-box">
-                  <div className="stat-value">{siteConfig.supportedLanguagesCount}</div>
-                  <div className="stat-label">
-                    {t({ en: 'Indian Languages + Hinglish', hi: 'भारतीय भाषाएँ + Hinglish' })}
-                  </div>
-                </div>
-                <div className="stat-box">
-                  <div className="stat-value">3</div>
-                  <div className="stat-label">
-                    {t({ en: 'Invoice Formats & BT Print', hi: 'इनवॉइस फॉर्मेट व प्रिंट' })}
-                  </div>
-                </div>
-              </div>
+            <TiltCard className="hero-3d-card" maxTilt={7}>
+              <img
+                src="/assets/hero-3d.jpg"
+                alt={t({
+                  en: '3D illustration of BillBook / KhataX mobile billing app with floating charts and rupee coin',
+                  hi: 'BillBook / KhataX मोबाइल बिलिंग ऐप का 3D इलस्ट्रेशन',
+                })}
+                className="hero-3d-img"
+              />
+            </TiltCard>
+
+            <div className="hero-float-chip bottom">
+              <Sparkles size={15} />
+              <span>{t({ en: 'GST · Khata · Thermal Print', hi: 'GST · खाता · थर्मल प्रिंट' })}</span>
             </div>
           </div>
         </div>
       </section>
 
-      <section
-        style={{
-          background: 'var(--surface)',
-          borderBottom: '1px solid var(--border)',
-          padding: '18px 0',
-        }}
-        aria-label="Core modules quick strip"
-      >
+      {/* Overlapping Flagship KPI Strip */}
+      <div className="container kpi-strip-wrap">
+        <div className="kpi-strip">
+          <div className="kpi-item">
+            <div className="stat-value">8</div>
+            <div className="stat-label">{t({ en: 'Core Feature Modules', hi: 'मुख्य फीचर मॉड्यूल' })}</div>
+          </div>
+          <div className="kpi-item">
+            <div className="stat-value">13+</div>
+            <div className="stat-label">{t({ en: 'Documented App Screens', hi: 'डॉक्यूमेंटेड ऐप स्क्रीन्स' })}</div>
+          </div>
+          <div className="kpi-item">
+            <div className="stat-value">{siteConfig.supportedLanguagesCount}</div>
+            <div className="stat-label">{t({ en: 'Indian Languages + Hinglish', hi: 'भारतीय भाषाएँ + Hinglish' })}</div>
+          </div>
+          <div className="kpi-item">
+            <div className="stat-value">3</div>
+            <div className="stat-label">{t({ en: 'Invoice Formats & BT Print', hi: 'इनवॉइस फॉर्मेट व प्रिंट' })}</div>
+          </div>
+        </div>
+      </div>
+
+      {/* Core Modules Quick Strip */}
+      <section className="section" style={{ paddingBottom: 24 }}>
         <div className="container">
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              gap: 12,
-              marginBottom: 10,
-              flexWrap: 'wrap',
-            }}
-          >
-            <span
+          <Reveal>
+            <p
               style={{
                 fontSize: '0.78rem',
+                fontWeight: 800,
                 textTransform: 'uppercase',
-                letterSpacing: '0.06em',
+                letterSpacing: '0.08em',
                 color: 'var(--ink-muted)',
-                fontWeight: 700,
+                marginBottom: 12,
               }}
             >
-              {t({ en: 'Core Modules Quick Strip', hi: 'मुख्य मॉड्यूल क्विक लिंक' })}
-            </span>
-            <Link
-              to="/features"
-              style={{
-                fontSize: '0.84rem',
-                fontWeight: 600,
-                color: 'var(--trust-green-dark)',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: 4,
-              }}
-            >
-              {t({ en: 'View all 8 modules', hi: 'सभी 8 मॉड्यूल देखें' })}
-              <ArrowRight size={14} />
-            </Link>
-          </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-            {quickModules.map((mod) => {
-              const Icon = mod.icon
-              return (
-                <Link
-                  key={mod.id}
-                  to={`/features#${mod.id}`}
-                  className="filter-chip"
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: 6,
-                    fontSize: '0.84rem',
-                  }}
-                >
-                  <Icon size={14} style={{ color: 'var(--trust-green)' }} />
-                  <span style={{ opacity: 0.65, fontWeight: 700 }}>{mod.num}</span>
-                  <span>{t(mod.label)}</span>
+              {t({ en: 'Core App Modules', hi: 'मुख्य ऐप मॉड्यूल' })}
+            </p>
+            <div className="modules-strip">
+              {moduleLinks.map((m) => (
+                <Link key={m.id} to={`/features#${m.id}`} className="module-pill">
+                  <span>{m.num}</span>
+                  {t(m.label)}
                 </Link>
-              )
-            })}
-          </div>
+              ))}
+              <Link to="/features" className="module-pill" style={{ borderColor: 'var(--trust-green)', color: 'var(--trust-green-dark)' }}>
+                {t({ en: 'View all 8 modules →', hi: 'सभी 8 मॉड्यूल देखें →' })}
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
 
+      {/* 3D Billing & Thermal Print Showcase */}
       <section className="section">
         <div className="container">
-          <div className="section-header">
-            <h2>
-              {t({ en: 'Browse Official Documentation', hi: 'आधिकारिक डॉक्यूमेंटेशन देखें' })}
-            </h2>
-            <p>
-              {t({
-                en: 'Every major topic has its own dedicated page for clear reading and easy sharing.',
-                hi: 'हर मुख्य विषय के लिए अलग-अलग समर्पित पेज बनाया गया है।',
-              })}
-            </p>
-          </div>
+          <Reveal>
+            <div className="showcase-split">
+              <div>
+                <span className="pill amber">
+                  {t({ en: 'Fast Counter Billing', hi: 'तेज़ काउंटर बिलिंग' })}
+                </span>
+                <h2 style={{ fontSize: 'clamp(1.7rem, 3vw, 2.35rem)', letterSpacing: '-0.025em', marginBottom: 14 }}>
+                  {t({
+                    en: 'From voice draft to 2-inch thermal print in seconds',
+                    hi: 'बोलकर ड्राफ्ट से 2-इंच थर्मल प्रिंट तक, कुछ ही सेकंड में',
+                  })}
+                </h2>
+                <p style={{ color: 'var(--ink-secondary)', fontSize: '1.02rem', marginBottom: 20 }}>
+                  {t({
+                    en: 'Create GST or Non-GST invoices, record Cash/Online/Unpaid bills, and automatically sync Payment In, Cashbook balances, Monthly Sales, and Inventory stock.',
+                    hi: 'GST या Non-GST बिल बनाएं, Cash/Online/Unpaid मोड चुनें, और Payment In, Cashbook बैलेंस, मासिक बिक्री व स्टॉक को अपने-आप अपडेट होते देखें।',
+                  })}
+                </p>
+                <ul className="check-list" style={{ marginBottom: 24 }}>
+                  <li>
+                    <CheckCircle2 size={17} />
+                    <span>{t({ en: 'Basic, 2-Inch Thermal (Bluetooth Print) & Premium formats', hi: 'Basic, 2-इंच थर्मल (ब्लूटूथ प्रिंट) और Premium फॉर्मेट' })}</span>
+                  </li>
+                  <li>
+                    <CheckCircle2 size={17} />
+                    <span>{t({ en: 'Item & bill discounts, additional charges, and sale returns', hi: 'आइटम/बिल डिस्काउंट, अतिरिक्त चार्ज और सेल रिटर्न' })}</span>
+                  </li>
+                  <li>
+                    <CheckCircle2 size={17} />
+                    <span>{t({ en: 'Instant PDF download and WhatsApp invoice sharing', hi: 'तुरंत PDF डाउनलोड और WhatsApp पर बिल शेयर' })}</span>
+                  </li>
+                </ul>
+                <Link to="/screens#payment-preview" className="btn btn-primary">
+                  {t({ en: 'See Billing Screens', hi: 'बिलिंग स्क्रीन्स देखें' })}
+                  <ArrowRight size={16} />
+                </Link>
+              </div>
+
+              <TiltCard className="art-3d-frame" maxTilt={6}>
+                <img
+                  src="/assets/billing-3d.jpg"
+                  alt={t({
+                    en: '3D illustration of thermal receipt printer and invoice blocks',
+                    hi: 'थर्मल रसीद प्रिंटर और इनवॉइस का 3D इलस्ट्रेशन',
+                  })}
+                />
+              </TiltCard>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Browse Official Documentation */}
+      <section className="section section-alt">
+        <div className="container">
+          <Reveal>
+            <div className="section-header">
+              <span className="pill">{t({ en: 'Multi-Page Documentation', hi: 'मल्टी-पेज डॉक्यूमेंटेशन' })}</span>
+              <h2>
+                {t({ en: 'Browse Official Documentation', hi: 'आधिकारिक डॉक्यूमेंटेशन देखें' })}
+              </h2>
+              <p>
+                {t({
+                  en: 'Every major topic has its own dedicated page for clear reading and easy sharing.',
+                  hi: 'हर मुख्य विषय के लिए अलग-अलग समर्पित पेज बनाया गया है।',
+                })}
+              </p>
+            </div>
+          </Reveal>
 
           <div className="grid-3">
-            {docCards.map((item) => {
-              const Icon = item.icon
-              return (
-                <Link key={item.to} to={item.to} className="card card-link">
-                  <div className={`icon-box${item.tone === 'amber' ? ' amber' : ''}`}>
-                    <Icon size={20} />
-                  </div>
-                  <h3>{t(item.title)}</h3>
-                  <p style={{ flex: 1 }}>{t(item.text)}</p>
-                  <div
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: 5,
-                      fontSize: '0.86rem',
-                      fontWeight: 600,
-                      color: item.tone === 'amber' ? 'var(--amber-dark)' : 'var(--trust-green-dark)',
-                      marginTop: 4,
-                    }}
-                  >
-                    <span>{t(item.cta)}</span>
-                    <ArrowRight size={15} />
-                  </div>
-                </Link>
-              )
-            })}
+            {[
+              {
+                to: '/features',
+                icon: <Sparkles size={20} />,
+                amber: false,
+                title: { en: 'Features & Services', hi: 'फीचर्स और सेवाएं' },
+                text: { en: 'Complete list of all 8 service modules provided inside the mobile application.', hi: 'मोबाइल ऐप में दी जाने वाली सभी 8 सेवाओं की पूरी सूची।' },
+                cta: { en: 'View Features', hi: 'फीचर्स देखें' },
+              },
+              {
+                to: '/screens',
+                icon: <Smartphone size={20} />,
+                amber: false,
+                title: { en: 'Screens Guide', hi: 'स्क्रीन्स गाइड' },
+                text: { en: 'Screen-by-screen walkthrough of Onboarding, Home, Bills, Khata, Cashbook, Stock, and Reports.', hi: 'ऐप की हर स्क्रीन का विस्तार से परिचय और मुख्य बटन।' },
+                cta: { en: 'Explore Screens', hi: 'स्क्रीन्स देखें' },
+              },
+              {
+                to: '/usage',
+                icon: <BookOpen size={20} />,
+                amber: false,
+                title: { en: 'Usage Guide & FAQ', hi: 'उपयोग गाइड और FAQ' },
+                text: { en: 'Step-by-step instructions from first-time setup to daily Day Close and backups.', hi: 'पहले सेटअप से लेकर रोज़ के डे-क्लोज़ और बैकअप तक की गाइड।' },
+                cta: { en: 'Read Guide', hi: 'गाइड पढ़ें' },
+              },
+              {
+                to: '/about',
+                icon: <Info size={20} />,
+                amber: true,
+                title: { en: 'About BillBook', hi: 'BillBook के बारे में' },
+                text: { en: 'Our mission, who the app is designed for, and how offline-first storage works.', hi: 'हमारा उद्देश्य, किसके लिए बना है और ऑफलाइन-फर्स्ट आर्किटेक्चर।' },
+                cta: { en: 'About Us', hi: 'हमारे बारे में' },
+              },
+              {
+                to: '/privacy-policy',
+                icon: <ShieldCheck size={20} />,
+                amber: true,
+                title: { en: 'Privacy Policy & Terms', hi: 'प्राइवेसी पॉलिसी और नियम' },
+                text: { en: 'Transparent explanation of local data storage, permissions, and user controls.', hi: 'लोकल डेटा स्टोरेज, अनुमतियों और सुरक्षा की पूरी जानकारी।' },
+                cta: { en: 'Read Policy', hi: 'पॉलिसी पढ़ें' },
+              },
+              {
+                to: '/contact',
+                icon: <Mail size={20} />,
+                amber: true,
+                title: { en: 'Official Contact', hi: 'आधिकारिक संपर्क' },
+                text: { en: 'Official support email, phone number, support hours, and inquiry guidelines.', hi: 'सपोर्ट ईमेल, फोन नंबर, समय और संपर्क विवरण।' },
+                cta: { en: 'Contact Details', hi: 'संपर्क विवरण' },
+              },
+            ].map((item, idx) => (
+              <Reveal key={item.to} delay={idx * 45}>
+                <TiltCard maxTilt={5} style={{ height: '100%', borderRadius: 'var(--radius-md)' }}>
+                  <Link to={item.to} className="card card-link" style={{ height: '100%' }}>
+                    <div className={`icon-box${item.amber ? ' amber' : ''}`}>{item.icon}</div>
+                    <h3>{t(item.title)}</h3>
+                    <p>{t(item.text)}</p>
+                    <span className="card-arrow">
+                      {t(item.cta)}
+                      <ArrowRight size={15} />
+                    </span>
+                  </Link>
+                </TiltCard>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
 
+      {/* 3D Privacy & Offline Security Showcase */}
+      <section className="section">
+        <div className="container">
+          <Reveal>
+            <div className="showcase-split">
+              <TiltCard className="art-3d-frame" maxTilt={6}>
+                <img
+                  src="/assets/security-3d.jpg"
+                  alt={t({
+                    en: '3D illustration of frosted emerald security shield and gold padlock',
+                    hi: 'सुरक्षा शील्ड और गोल्ड पैडलॉक का 3D इलस्ट्रेशन',
+                  })}
+                />
+              </TiltCard>
+
+              <div>
+                <span className="pill">
+                  <Lock size={13} />
+                  {t({ en: 'Merchant Data Ownership', hi: 'डेटा का पूरा नियंत्रण' })}
+                </span>
+                <h2 style={{ fontSize: 'clamp(1.7rem, 3vw, 2.35rem)', letterSpacing: '-0.025em', marginBottom: 14 }}>
+                  {t({
+                    en: 'Your ledger stays private, local, and under your lock',
+                    hi: 'आपका खाता सुरक्षित, लोकल और आपके अपने लॉक में',
+                  })}
+                </h2>
+                <p style={{ color: 'var(--ink-secondary)', fontSize: '1.02rem', marginBottom: 20 }}>
+                  {t({
+                    en: 'Records are stored locally on your device by default—with a 4-digit App Lock PIN, Recycle Bin recovery, and full JSON backup/restore anytime you choose.',
+                    hi: 'डिफ़ॉल्ट रूप से पूरा डेटा आपके फोन में रहता है—4-अंकों के PIN लॉक, रीसायकल बिन और कभी भी JSON बैकअप/रिस्टोर की सुविधा के साथ।',
+                  })}
+                </p>
+                <div className="btn-row" style={{ marginBottom: 0 }}>
+                  <Link to="/privacy-policy" className="btn btn-primary">
+                    {t({ en: 'Read Privacy Policy', hi: 'प्राइवेसी पॉलिसी पढ़ें' })}
+                    <ArrowRight size={16} />
+                  </Link>
+                  <Link to="/about" className="btn btn-secondary">
+                    {t({ en: 'About Architecture', hi: 'आर्किटेक्चर जानें' })}
+                  </Link>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Practical for Counter Use */}
       <section className="section section-alt">
         <div className="container">
-          <div className="section-header">
-            <h2>
-              {t({ en: 'What Makes the App Practical for Counter Use', hi: 'दुकान के काउंटर के लिए खास' })}
-            </h2>
-            <p>
-              {t({
-                en: 'Designed for real Indian retail workflows—kirana, general stores, medical shops, salons, and coaching centers.',
-                hi: 'किराना, जनरल स्टोर, मेडिकल, सैलून और कोचिंग जैसे वास्तविक भारतीय व्यवसायों के लिए डिज़ाइन किया गया।',
-              })}
-            </p>
-          </div>
+          <Reveal>
+            <div className="section-header">
+              <h2>
+                {t({ en: 'What Makes the App Practical for Counter Use', hi: 'दुकान के काउंटर के लिए खास' })}
+              </h2>
+              <p>
+                {t({
+                  en: 'Designed for real Indian retail workflows—kirana, general stores, medical shops, salons, and coaching centers.',
+                  hi: 'किराना, जनरल स्टोर, मेडिकल, सैलून और कोचिंग जैसे वास्तविक भारतीय व्यवसायों के लिए डिज़ाइन किया गया।',
+                })}
+              </p>
+            </div>
+          </Reveal>
           <div className="grid-4">
-            {counterHighlights.map((item, idx) => {
-              const Icon = item.icon
-              return (
-                <div className="card paper" key={idx} style={{ gap: 12 }}>
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: 8,
-                    }}
-                  >
-                    <div className="icon-box">
-                      <Icon size={19} />
-                    </div>
-                    <span className="tag green" style={{ fontSize: '0.72rem' }}>
-                      {t(item.badge)}
-                    </span>
-                  </div>
+            {[
+              {
+                icon: <WifiOff size={19} />,
+                title: { en: 'Works Offline', hi: 'बिना इंटरनेट काम करे' },
+                text: { en: 'Local database keeps billing and ledgers instant even with zero signal.', hi: 'लोकल डेटाबेस से नेटवर्क के बिना भी तेज़ काम।' },
+              },
+              {
+                icon: <FileText size={19} />,
+                title: { en: 'GST & Non-GST', hi: 'GST और Non-GST' },
+                text: { en: 'Switch bill types, print 2-inch thermal receipts, and export GSTR JSON.', hi: 'बिल प्रकार बदलें, 2-इंच थर्मल प्रिंट और GSTR JSON एक्सपोर्ट।' },
+              },
+              {
+                icon: <ShieldCheck size={19} />,
+                title: { en: 'Data Ownership', hi: 'आपका डेटा आपके पास' },
+                text: { en: 'Export JSON backups anytime, use Recycle Bin, and lock with a 4-digit PIN.', hi: 'कभी भी JSON बैकअप लें, रीसायकल बिन और 4-अंकों का PIN लॉक।' },
+              },
+              {
+                icon: <Sparkles size={19} />,
+                title: { en: 'Voice & OCR', hi: 'बोलकर बिल व OCR' },
+                text: { en: 'Draft bills by speaking or scan supplier purchase bills with OCR review.', hi: 'बोलकर बिल बनाएं या खरीद बिल को OCR से स्कैन करें।' },
+              },
+            ].map((item, idx) => (
+              <Reveal key={idx} delay={idx * 50}>
+                <div className="card paper" style={{ height: '100%' }}>
+                  <div className="icon-box">{item.icon}</div>
                   <h3>{t(item.title)}</h3>
                   <p>{t(item.text)}</p>
                 </div>
-              )
-            })}
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
