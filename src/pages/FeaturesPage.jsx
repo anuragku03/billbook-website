@@ -110,7 +110,7 @@ export function FeaturesPage() {
             </div>
             <TiltCard className="art-3d-frame" maxTilt={6} style={{ maxWidth: 380, justifySelf: 'end', width: '100%' }}>
               <img
-                src="/assets/billing-3d.jpg"
+                src={`${import.meta.env.BASE_URL}assets/billing-3d.jpg`}
                 alt={t({ en: '3D billing printer and invoice graphic', hi: '3D बिलिंग प्रिंटर और इनवॉइस ग्राफिक' })}
               />
             </TiltCard>

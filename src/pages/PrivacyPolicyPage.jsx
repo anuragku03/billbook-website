@@ -132,7 +132,7 @@ export function PrivacyPolicyPage() {
               </div>
               <TiltCard className="art-3d-frame" maxTilt={6} style={{ maxWidth: 260, justifySelf: 'end', width: '100%' }}>
                 <img
-                  src="/assets/security-3d.jpg"
+                  src={`${import.meta.env.BASE_URL}assets/security-3d.jpg`}
                   alt={t({ en: '3D frosted emerald security shield', hi: '3D सुरक्षा शील्ड और पैडलॉक' })}
                 />
               </TiltCard>

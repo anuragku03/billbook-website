@@ -326,7 +326,7 @@ export function HomePage() {
 
               <TiltCard className="art-3d-frame" maxTilt={6}>
                 <img
-                  src="/assets/billing-3d.jpg"
+                  src={`${import.meta.env.BASE_URL}assets/billing-3d.jpg`}
                   alt={t({
                     en: '3D illustration of thermal receipt printer and invoice blocks',
                     hi: 'थर्मल रसीद प्रिंटर और इनवॉइस का 3D इलस्ट्रेशन',
@@ -432,7 +432,7 @@ export function HomePage() {
             <div className="showcase-split">
               <TiltCard className="art-3d-frame" maxTilt={6}>
                 <img
-                  src="/assets/security-3d.jpg"
+                  src={`${import.meta.env.BASE_URL}assets/security-3d.jpg`}
                   alt={t({
                     en: '3D illustration of frosted emerald security shield and gold padlock',
                     hi: 'सुरक्षा शील्ड और गोल्ड पैडलॉक का 3D इलस्ट्रेशन',
