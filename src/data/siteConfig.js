@@ -1,13 +1,13 @@
 // Central site configuration — update all official brand & contact details in one place.
 export const siteConfig = {
-  brandName: 'BillBook / KhataX',
+  brandName: 'BillBook',
   shortName: 'BillBook',
   appVersion: '1.0.0',
   lastUpdated: 'December 2026',
   websiteUrl: 'https://billbook.example.com',
   playStoreUrl: '#', // Replace with live Google Play Store URL when published
   companyName: 'BillBook Technologies (Placeholder)',
-  developerName: 'Anurag Kushwaha & Team',
+  developerName: 'Anurag & Rajiv',
   supportEmail: 'support@billbook.example.com',
   privacyEmail: 'privacy@billbook.example.com',
   supportPhone: '+91 98765 43210',

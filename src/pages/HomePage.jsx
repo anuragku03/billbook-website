@@ -5,6 +5,7 @@ import {
   BookOpen,
   CheckCircle2,
   FileText,
+  GripVertical,
   Info,
   Lock,
   Mail,
@@ -16,6 +17,7 @@ import {
 import { useLanguage } from '../context/LanguageContext'
 import { siteConfig } from '../data/siteConfig'
 import { TiltCard } from '../components/TiltCard'
+import { DraggableCard } from '../components/DraggableCard'
 import { Reveal } from '../components/Reveal'
 
 const moduleLinks = [
@@ -81,29 +83,15 @@ export function HomePage() {
           </div>
 
           <div className="hero-3d-stage hero-device-stage">
-            <TiltCard className="hero-device-tilt" maxTilt={8} glare={false}>
-              {/* Back floating card: GST Invoice preview */}
-              <div className="hero-float-card hero-float-invoice" aria-hidden="true">
-                <div className="hfc-head">
-                  <span className="hfc-dot green" />
-                  <span>{t({ en: 'GST Invoice #108', hi: 'GST बिल #108' })}</span>
-                </div>
-                <div className="hfc-row">
-                  <span>{t({ en: 'Subtotal', hi: 'कुल राशि' })}</span>
-                  <strong>₹1,050</strong>
-                </div>
-                <div className="hfc-row muted">
-                  <span>{t({ en: 'GST (18%)', hi: 'GST (18%)' })}</span>
-                  <span>₹190</span>
-                </div>
-                <div className="hfc-total">
-                  <span>{t({ en: 'Total', hi: 'टोटल' })}</span>
-                  <strong>₹1,240</strong>
-                </div>
-              </div>
-
-              {/* Front center: Crisp authentic Android phone UI */}
-              <div className="hero-phone" aria-label={t({ en: 'BillBook mobile app interface preview', hi: 'BillBook मोबाइल ऐप इंटरफेस प्रीव्यू' })}>
+            <div className="hero-device-static">
+              {/* Front center: Static authentic Android phone UI */}
+              <div
+                className="hero-phone"
+                aria-label={t({
+                  en: 'BillBook mobile app interface preview',
+                  hi: 'BillBook मोबाइल ऐप इंटरफेस प्रीव्यू',
+                })}
+              >
                 <div className="hero-phone-speaker" />
                 <div className="hero-phone-screen">
                   <div className="hp-status">
@@ -175,15 +163,69 @@ export function HomePage() {
                 </div>
               </div>
 
-              {/* Front floating status toast */}
-              <div className="hero-float-card hero-float-toast" aria-hidden="true">
+              {/* Draggable card: GST Invoice preview */}
+              <DraggableCard
+                className="hero-float-card hero-float-invoice"
+                bounds={{ minX: -90, maxX: 90, minY: -70, maxY: 110 }}
+                title={t({
+                  en: 'Drag to move · Double-click to reset',
+                  hi: 'खिसकाने के लिए ड्रैग करें · रीसेट के लिए डबल-क्लिक करें',
+                })}
+                ariaLabel={t({
+                  en: 'Draggable GST Invoice #108 preview card',
+                  hi: 'ड्रैग करने योग्य GST बिल #108 कार्ड',
+                })}
+              >
+                <div className="hfc-head" style={{ justifyContent: 'space-between', gap: 8 }}>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                    <span className="hfc-dot green" />
+                    <span>{t({ en: 'GST Invoice #108', hi: 'GST बिल #108' })}</span>
+                  </span>
+                  <GripVertical
+                    size={13}
+                    aria-hidden="true"
+                    style={{ opacity: 0.45, flexShrink: 0 }}
+                  />
+                </div>
+                <div className="hfc-row">
+                  <span>{t({ en: 'Subtotal', hi: 'कुल राशि' })}</span>
+                  <strong>₹1,050</strong>
+                </div>
+                <div className="hfc-row muted">
+                  <span>{t({ en: 'GST (18%)', hi: 'GST (18%)' })}</span>
+                  <span>₹190</span>
+                </div>
+                <div className="hfc-total">
+                  <span>{t({ en: 'Total', hi: 'टोटल' })}</span>
+                  <strong>₹1,240</strong>
+                </div>
+              </DraggableCard>
+
+              {/* Draggable card: Payment Synced toast */}
+              <DraggableCard
+                className="hero-float-card hero-float-toast"
+                bounds={{ minX: -110, maxX: 80, minY: -110, maxY: 80 }}
+                title={t({
+                  en: 'Drag to move · Double-click to reset',
+                  hi: 'खिसकाने के लिए ड्रैग करें · रीसेट के लिए डबल-क्लिक करें',
+                })}
+                ariaLabel={t({
+                  en: 'Draggable Payment Synced status card',
+                  hi: 'ड्रैग करने योग्य पेमेंट सिंक कार्ड',
+                })}
+              >
                 <span className="hft-check">✓</span>
-                <div>
+                <div style={{ flex: 1, minWidth: 0 }}>
                   <strong>{t({ en: 'Payment Synced', hi: 'पेमेंट सिंक हो गया' })}</strong>
                   <span>{t({ en: 'Cashbook & Stock updated', hi: 'कैशबुक व स्टॉक अपडेट' })}</span>
                 </div>
-              </div>
-            </TiltCard>
+                <GripVertical
+                  size={13}
+                  aria-hidden="true"
+                  style={{ opacity: 0.45, flexShrink: 0, alignSelf: 'center' }}
+                />
+              </DraggableCard>
+            </div>
           </div>
         </div>
       </section>
