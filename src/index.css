@@ -1751,8 +1751,21 @@ input {
     --header-height: 112px;
   }
 
+  .site-header {
+    min-height: 60px;
+    height: 60px;
+    background: #ffffff;
+  }
+
   .header-inner {
     height: 60px;
+    position: relative;
+    z-index: 3;
+    background: #ffffff;
+  }
+
+  .main-content {
+    padding-top: 54px;
   }
 
   .nav-links {
@@ -1760,17 +1773,37 @@ input {
   }
 
   .mobile-top-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1;
     display: flex;
     align-items: center;
     gap: 8px;
     overflow-x: auto;
+    overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    padding: 7px 16px 11px;
+    height: 54px;
+    opacity: 1;
+    transform: translateY(0);
+    padding: 7px 16px 10px;
     background: #ffffff;
     border-top: 1px solid rgba(19, 26, 22, 0.08);
-    position: relative;
-    z-index: 2;
+    border-bottom: 1px solid rgba(227, 221, 209, 0.85);
+    box-shadow: 0 8px 20px rgba(8, 44, 30, 0.06);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.18s ease,
+      box-shadow 0.2s ease;
+    will-change: transform, opacity;
+  }
+
+  .mobile-top-nav.hidden {
+    opacity: 0;
+    transform: translateY(-105%);
+    box-shadow: none;
+    pointer-events: none;
   }
 
   .mobile-top-nav::-webkit-scrollbar {

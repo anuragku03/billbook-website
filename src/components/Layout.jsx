@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import {
   ArrowRight,
@@ -35,12 +35,16 @@ export function Layout({ children }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrollProgress, setScrollProgress] = useState(0)
   const [isScrolled, setIsScrolled] = useState(false)
+  const [hideQuickNav, setHideQuickNav] = useState(false)
   const [showBackToTop, setShowBackToTop] = useState(false)
   const [nearFooter, setNearFooter] = useState(false)
+  const lastScrollYRef = useRef(0)
   const { pathname, hash } = useLocation()
 
   useEffect(() => {
     setMenuOpen(false)
+    setHideQuickNav(false)
+    lastScrollYRef.current = 0
     if (hash) {
       const target = document.getElementById(hash.slice(1))
       if (target) {
@@ -56,6 +60,17 @@ export function Layout({ children }) {
       const scrollTop = window.scrollY || document.documentElement.scrollTop
       const docHeight = document.documentElement.scrollHeight - window.innerHeight
       const progress = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0
+      const delta = scrollTop - lastScrollYRef.current
+
+      if (scrollTop <= 72) {
+        setHideQuickNav(false)
+      } else if (delta > 10) {
+        setHideQuickNav(true)
+      } else if (delta < -14) {
+        setHideQuickNav(false)
+      }
+      lastScrollYRef.current = scrollTop
+
       setScrollProgress(progress)
       setIsScrolled(scrollTop > 12)
       setShowBackToTop(scrollTop > 400)
@@ -132,7 +147,11 @@ export function Layout({ children }) {
           </div>
         </div>
 
-        <nav className="mobile-top-nav" aria-label="Quick navigation">
+        <nav
+          className={`mobile-top-nav${hideQuickNav && !menuOpen ? ' hidden' : ''}`}
+          aria-label="Quick navigation"
+          aria-hidden={hideQuickNav && !menuOpen}
+        >
           {navItems.map((item) => (
             <NavLink
               key={item.to}
