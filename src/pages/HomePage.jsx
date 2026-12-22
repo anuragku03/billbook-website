@@ -40,13 +40,6 @@ export function HomePage() {
       <section className="hero">
         <div className="container hero-grid">
           <div>
-            <span className="pill dark">
-              <WifiOff size={14} />
-              {t({
-                en: 'Offline-First Android App Documentation',
-                hi: 'ऑफलाइन-फर्स्ट Android ऐप डॉक्यूमेंटेशन',
-              })}
-            </span>
             <h1>
               {t({ en: 'Built for modern ', hi: 'भारतीय दुकानों का ' })}
               <span className="hero-gradient-text">

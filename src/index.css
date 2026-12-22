@@ -156,7 +156,8 @@ input {
   position: sticky;
   top: 0;
   z-index: 60;
-  height: var(--header-height);
+  min-height: var(--header-height);
+  height: auto;
   background: rgba(247, 245, 239, 0.88);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -186,7 +187,7 @@ input {
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  height: 100%;
+  height: var(--header-height);
 }
 
 .brand-link {
@@ -1422,6 +1423,14 @@ input {
 
 /* Responsive */
 @media (max-width: 1020px) {
+  :root {
+    --header-height: 112px;
+  }
+
+  .header-inner {
+    height: 60px;
+  }
+
   .nav-links {
     display: none;
   }
@@ -1429,12 +1438,13 @@ input {
   .mobile-top-nav {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
-    padding: 4px 16px 10px;
-    border-top: 1px solid rgba(19, 26, 22, 0.05);
+    padding: 6px 16px 11px;
+    background: rgba(255, 255, 255, 0.96);
+    border-top: 1px solid rgba(19, 26, 22, 0.06);
   }
 
   .mobile-top-nav::-webkit-scrollbar {
