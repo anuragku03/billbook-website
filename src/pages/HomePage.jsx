@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight,
@@ -31,8 +31,98 @@ const moduleLinks = [
   { num: '08', id: 'addons-ecosystem', label: { en: 'Add-Ons', hi: 'ऐड-ऑन' } },
 ]
 
+const practicalTabs = [
+  {
+    id: 'offline',
+    tabLabel: { en: 'Offline', hi: 'ऑफलाइन' },
+    eyebrow: { en: 'Zero-Network Ready', hi: 'बिना इंटरनेट तैयार' },
+    accent: 'green',
+    icon: WifiOff,
+    stat: '100%',
+    statLabel: { en: 'Local-first database on device', hi: 'डेटा सीधे आपके फोन में' },
+    title: { en: 'Works Offline Without Slowing Down', hi: 'बिना इंटरनेट के भी सुपर-फास्ट काम' },
+    text: {
+      en: 'Keep creating bills, updating party ledgers, and checking cashbook balances even inside basements, crowded markets, or weak-network areas.',
+      hi: 'कमज़ोर नेटवर्क या बिना सिग्नल वाले इलाकों में भी बिल बनाएं, पार्टी खाता अपडेट करें और कैशबुक बैलेंस तुरंत देखें।',
+    },
+    points: [
+      { en: 'Instant bill saves with local storage', hi: 'लोकल स्टोरेज से तुरंत बिल सेव' },
+      { en: 'Zero loading spinners at the counter', hi: 'काउंटर पर कोई लोडिंग इंतज़ार नहीं' },
+      { en: 'Works smoothly during power or net cuts', hi: 'नेट बंद होने पर भी काम जारी' },
+    ],
+    ctaTo: '/about',
+    ctaLabel: { en: 'How offline storage works', hi: 'ऑफलाइन स्टोरेज कैसे काम करता है' },
+  },
+  {
+    id: 'gst',
+    tabLabel: { en: 'GST', hi: 'GST' },
+    eyebrow: { en: 'Flexible Billing', hi: 'लचीली बिलिंग' },
+    accent: 'amber',
+    icon: FileText,
+    stat: '2-in',
+    statLabel: { en: 'Bluetooth thermal & PDF invoices', hi: 'ब्लूटूथ थर्मल व PDF बिल' },
+    title: { en: 'Switch Between GST & Non-GST Effortlessly', hi: 'GST और Non-GST बिल एक टैप में बदलें' },
+    text: {
+      en: 'Generate clean tax invoices or simple retail estimates, print 2-inch Bluetooth thermal receipts, and prepare CA-ready GSTR JSON exports anytime.',
+      hi: 'GST टैक्स इनवॉइस या सामान्य बिल बनाएं, 2-इंच ब्लूटूथ थर्मल प्रिंट निकालें और CA के लिए GSTR JSON एक्सपोर्ट करें।',
+    },
+    points: [
+      { en: '3 invoice formats: Basic, Thermal & Premium', hi: '3 इनवॉइस फॉर्मेट: Basic, Thermal व Premium' },
+      { en: 'Item & bill discounts plus extra charges', hi: 'आइटम/बिल डिस्काउंट व अतिरिक्त चार्ज' },
+      { en: 'One-tap PDF download & WhatsApp share', hi: 'एक टैप में PDF व WhatsApp शेयर' },
+    ],
+    ctaTo: '/features#billing-invoicing',
+    ctaLabel: { en: 'Explore Billing & GST', hi: 'बिलिंग व GST देखें' },
+  },
+  {
+    id: 'security',
+    tabLabel: { en: 'Security', hi: 'सुरक्षा' },
+    eyebrow: { en: 'Complete Control', hi: 'पूरा नियंत्रण' },
+    accent: 'green',
+    icon: ShieldCheck,
+    stat: '4-PIN',
+    statLabel: { en: 'App Lock + full JSON backups', hi: 'ऐप लॉक व पूरा JSON बैकअप' },
+    title: { en: 'Your Business Data Stays Strictly Yours', hi: 'आपका बिज़नेस डेटा सिर्फ आपका रहता है' },
+    text: {
+      en: 'Protect your daily ledger with a 4-digit App Lock PIN, recover accidental deletes via the Recycle Bin, and export complete JSON backups whenever you like.',
+      hi: '4-अंकों के PIN लॉक से खाता सुरक्षित रखें, रीसायकल बिन से डिलीट रिकॉर्ड वापस पाएं और कभी भी JSON बैकअप लें।',
+    },
+    points: [
+      { en: 'On-device storage by default for privacy', hi: 'प्राइवेसी के लिए फोन में सुरक्षित डेटा' },
+      { en: 'Built-in Recycle Bin for safe recovery', hi: 'गलती से डिलीट डेटा के लिए रीसायकल बिन' },
+      { en: 'Full JSON export & restore anytime', hi: 'कभी भी पूरा JSON बैकअप व रिस्टोर' },
+    ],
+    ctaTo: '/privacy-policy',
+    ctaLabel: { en: 'Read Privacy Policy', hi: 'प्राइवेसी पॉलिसी पढ़ें' },
+  },
+  {
+    id: 'voice-ocr',
+    tabLabel: { en: 'Voice & OCR', hi: 'बोलकर व OCR' },
+    eyebrow: { en: 'Faster Counter Entry', hi: 'तेज़ काउंटर एंट्री' },
+    accent: 'amber',
+    icon: Sparkles,
+    stat: 'AI+',
+    statLabel: { en: 'Voice draft & purchase bill scan', hi: 'बोलकर बिल व खरीद बिल स्कैन' },
+    title: { en: 'Draft Bills by Voice or Scan Supplier Bills', hi: 'बोलकर बिल बनाएं या खरीद बिल स्कैन करें' },
+    text: {
+      en: 'Speed up peak-hour queues by speaking item names to draft a bill, or scan supplier purchase bills with OCR review before adding stock.',
+      hi: 'भीड़ के समय बोलकर आइटम जोड़ें और बिल ड्राफ्ट करें, या सप्लायर का खरीद बिल OCR से स्कैन करके स्टॉक अपडेट करें।',
+    },
+    points: [
+      { en: 'Hands-free voice draft during rush hours', hi: 'भीड़ के समय बोलकर तेज़ एंट्री' },
+      { en: 'OCR review step before saving purchases', hi: 'खरीद बिल सेव करने से पहले जांच' },
+      { en: 'Supports Hinglish & Indian shop habits', hi: 'Hinglish और भारतीय दुकानों के अनुकूल' },
+    ],
+    ctaTo: '/screens',
+    ctaLabel: { en: 'See App Screens', hi: 'ऐप स्क्रीन्स देखें' },
+  },
+]
+
 export function HomePage() {
   const { t } = useLanguage()
+  const [activeTab, setActiveTab] = useState(0)
+  const activeItem = practicalTabs[activeTab]
+  const ActiveIcon = activeItem.icon
 
   return (
     <>
@@ -566,7 +656,7 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Practical for Counter Use */}
+      {/* Practical for Counter Use — Interactive Tabs Spotlight */}
       <section className="section section-alt practical-section">
         <div className="container">
           <Reveal>
@@ -576,53 +666,86 @@ export function HomePage() {
               </h2>
               <p>
                 {t({
-                  en: 'Designed for real Indian retail workflows—kirana, general stores, medical shops, salons, and coaching centers.',
-                  hi: 'किराना, जनरल स्टोर, मेडिकल, सैलून और कोचिंग जैसे वास्तविक भारतीय व्यवसायों के लिए डिज़ाइन किया गया।',
+                  en: 'Tap a highlight below to see how BillBook fits real Indian retail workflows.',
+                  hi: 'नीचे किसी भी टैब पर टैप करके जानें BillBook भारतीय दुकानों में कैसे मदद करता है।',
                 })}
               </p>
             </div>
           </Reveal>
-          <Reveal delay={60}>
-            <div className="practical-grid">
-              {[
-                {
-                  num: '01',
-                  icon: <WifiOff size={17} />,
-                  accent: 'green',
-                  title: { en: 'Works Offline', hi: 'बिना इंटरनेट काम करे' },
-                  text: { en: 'Local DB keeps billing & ledgers instant with zero signal.', hi: 'नेटवर्क के बिना भी बिलिंग और खाता एकदम तेज़।' },
-                },
-                {
-                  num: '02',
-                  icon: <FileText size={17} />,
-                  accent: 'amber',
-                  title: { en: 'GST & Non-GST', hi: 'GST और Non-GST' },
-                  text: { en: 'Switch bill types, 2-inch thermal print & GSTR JSON.', hi: 'बिल टाइप बदलें, 2-इंच प्रिंट व GSTR JSON।' },
-                },
-                {
-                  num: '03',
-                  icon: <ShieldCheck size={17} />,
-                  accent: 'green',
-                  title: { en: 'Data Ownership', hi: 'आपका डेटा आपके पास' },
-                  text: { en: 'JSON backups, Recycle Bin & 4-digit App Lock PIN.', hi: 'JSON बैकअप, रीसायकल बिन व 4-अंकों का PIN लॉक।' },
-                },
-                {
-                  num: '04',
-                  icon: <Sparkles size={17} />,
-                  accent: 'amber',
-                  title: { en: 'Voice & OCR', hi: 'बोलकर बिल व OCR' },
-                  text: { en: 'Draft bills by voice or scan supplier bills with OCR.', hi: 'बोलकर बिल बनाएं या खरीद बिल OCR से स्कैन करें।' },
-                },
-              ].map((item) => (
-                <div key={item.num} className="practical-tile">
-                  <div className="practical-tile-top">
-                    <span className={`practical-icon ${item.accent}`}>{item.icon}</span>
-                    <span className="practical-num">{item.num}</span>
+
+          <Reveal delay={50}>
+            <div className="spotlight-shell">
+              <div
+                className="spotlight-tabs"
+                role="tablist"
+                aria-label={t({ en: 'Counter highlights', hi: 'काउंटर हाइलाइट्स' })}
+              >
+                {practicalTabs.map((item, idx) => {
+                  const Icon = item.icon
+                  const isActive = idx === activeTab
+                  return (
+                    <button
+                      key={item.id}
+                      id={`spotlight-tab-${item.id}`}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      aria-controls={`spotlight-panel-${item.id}`}
+                      className={`spotlight-tab${isActive ? ' active' : ''}`}
+                      onClick={() => setActiveTab(idx)}
+                    >
+                      <Icon size={15} />
+                      <span>{t(item.tabLabel)}</span>
+                    </button>
+                  )
+                })}
+              </div>
+
+              <div
+                key={activeItem.id}
+                id={`spotlight-panel-${activeItem.id}`}
+                role="tabpanel"
+                aria-labelledby={`spotlight-tab-${activeItem.id}`}
+                className={`spotlight-panel ${activeItem.accent}`}
+              >
+                <div className="spotlight-main">
+                  <div className="spotlight-eyebrow">
+                    <span className={`spotlight-icon ${activeItem.accent}`}>
+                      <ActiveIcon size={18} />
+                    </span>
+                    <span className="spotlight-eyebrow-text">{t(activeItem.eyebrow)}</span>
                   </div>
-                  <h3>{t(item.title)}</h3>
-                  <p>{t(item.text)}</p>
+                  <h3>{t(activeItem.title)}</h3>
+                  <p className="spotlight-desc">{t(activeItem.text)}</p>
+
+                  <ul className="spotlight-points">
+                    {activeItem.points.map((pt, i) => (
+                      <li key={i}>
+                        <CheckCircle2 size={16} />
+                        <span>{t(pt)}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <Link to={activeItem.ctaTo} className="spotlight-cta">
+                    <span>{t(activeItem.ctaLabel)}</span>
+                    <ArrowRight size={15} />
+                  </Link>
                 </div>
-              ))}
+
+                <div className={`spotlight-stat-band ${activeItem.accent}`}>
+                  <div className="spotlight-stat-value">{activeItem.stat}</div>
+                  <div className="spotlight-stat-label">{t(activeItem.statLabel)}</div>
+                  <div className="spotlight-progress" aria-hidden="true">
+                    {practicalTabs.map((item, idx) => (
+                      <span
+                        key={item.id}
+                        className={idx === activeTab ? 'active' : ''}
+                      />
+                    ))}
+                  </div>
+                </div>
+              </div>
             </div>
           </Reveal>
         </div>
