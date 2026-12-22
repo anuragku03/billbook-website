@@ -131,6 +131,19 @@ export function Layout({ children }) {
           </div>
         </div>
 
+        <nav className="mobile-top-nav" aria-label="Quick navigation">
+          {navItems.map((item) => (
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.to === '/'}
+              className={({ isActive }) => `mobile-top-link${isActive ? ' active' : ''}`}
+            >
+              {t(item.label)}
+            </NavLink>
+          ))}
+        </nav>
+
         <div
           className="scroll-progress"
           style={{ width: `${scrollProgress}%` }}
