@@ -331,6 +331,107 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* Pinterest-Style 3D Visual Showcase Bento */}
+      <section className="section section-alt bento-section">
+        <div className="container">
+          <Reveal>
+            <div className="section-header">
+              <span className="pill">{t({ en: 'Visual Tour', hi: 'विज़ुअल झलक' })}</span>
+              <h2>{t({ en: 'Everything Your Shop Needs, Crafted Cleanly', hi: 'दुकान के हर काम के लिए एक साफ-सुथरा ऐप' })}</h2>
+              <p>
+                {t({
+                  en: 'Explore each core workflow inside BillBook — designed for fast counter billing, zero clutter, and offline reliability.',
+                  hi: 'BillBook के हर मुख्य मॉड्यूल की झलक देखें — तेज़ बिलिंग, साफ डिज़ाइन और बिना इंटरनेट के काम करने के लिए बनाया गया।',
+                })}
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="bento-grid">
+            <Reveal delay={0} className="bento-span-2">
+              <Link to="/features#billing" className="bento-card bento-wide">
+                <div className="bento-media">
+                  <img
+                    src={`${import.meta.env.BASE_URL}assets/billing-3d.jpg`}
+                    alt={t({ en: '3D thermal printer and invoice', hi: '3D थर्मल प्रिंटर और इनवॉइस' })}
+                  />
+                </div>
+                <div className="bento-body">
+                  <span className="bento-tag">{t({ en: 'Billing & Thermal Print', hi: 'बिलिंग व थर्मल प्रिंट' })}</span>
+                  <h3>{t({ en: 'GST & Non-GST bills in seconds', hi: 'कुछ ही सेकंड में GST व Non-GST बिल' })}</h3>
+                  <p>{t({ en: 'Voice draft, discounts, 2-inch Bluetooth thermal print, PDF download & WhatsApp share.', hi: 'बोलकर बिल, डिस्काउंट, 2-इंच ब्लूटूथ थर्मल प्रिंट, PDF और WhatsApp शेयर।' })}</p>
+                  <span className="card-arrow">{t({ en: 'Explore Billing', hi: 'बिलिंग देखें' })} <ArrowRight size={15} /></span>
+                </div>
+              </Link>
+            </Reveal>
+
+            <Reveal delay={60}>
+              <Link to="/features#khata" className="bento-card">
+                <div className="bento-media">
+                  <img
+                    src={`${import.meta.env.BASE_URL}assets/khata-3d.jpg`}
+                    alt={t({ en: '3D digital bahi-khata ledger with rupee coin', hi: '3D डिजिटल बही-खाता लेज़र' })}
+                  />
+                </div>
+                <div className="bento-body">
+                  <span className="bento-tag amber">{t({ en: 'Digital Bahi-Khata', hi: 'डिजिटल बही-खाता' })}</span>
+                  <h3>{t({ en: 'Smart udhaar & reminders', hi: 'आसान उधार व रिमाइंडर' })}</h3>
+                  <p>{t({ en: 'Track customer balances, cash/UPI collections, and send polite payment reminders.', hi: 'ग्राहक का बैलेंस, नकद/UPI वसूली और पेमेंट रिमाइंडर।' })}</p>
+                </div>
+              </Link>
+            </Reveal>
+
+            <Reveal delay={100}>
+              <Link to="/features#inventory" className="bento-card">
+                <div className="bento-media">
+                  <img
+                    src={`${import.meta.env.BASE_URL}assets/inventory-3d.jpg`}
+                    alt={t({ en: '3D inventory boxes with emerald tag', hi: '3D स्टॉक व इन्वेंटरी बॉक्स' })}
+                  />
+                </div>
+                <div className="bento-body">
+                  <span className="bento-tag">{t({ en: 'Smart Inventory', hi: 'स्मार्ट इन्वेंटरी' })}</span>
+                  <h3>{t({ en: 'Live stock & low-stock alerts', hi: 'लाइव स्टॉक व अलर्ट' })}</h3>
+                  <p>{t({ en: 'Auto-deduct stock on every sale, manage units, HSN codes, and purchase entries.', hi: 'हर बिल पर स्टॉक अपने-आप कम, HSN कोड और लो-स्टॉक अलर्ट।' })}</p>
+                </div>
+              </Link>
+            </Reveal>
+
+            <Reveal delay={140}>
+              <Link to="/features#reports" className="bento-card">
+                <div className="bento-media">
+                  <img
+                    src={`${import.meta.env.BASE_URL}assets/reports-3d.jpg`}
+                    alt={t({ en: '3D glass analytics bar chart', hi: '3D रिपोर्ट्स व चार्ट' })}
+                  />
+                </div>
+                <div className="bento-body">
+                  <span className="bento-tag amber">{t({ en: 'Reports & GSTR', hi: 'रिपोर्ट्स व GSTR' })}</span>
+                  <h3>{t({ en: 'CA-ready GST & profit reports', hi: 'CA-रेडी GST व प्रॉफ़िट रिपोर्ट्स' })}</h3>
+                  <p>{t({ en: 'Daily Day-Close, monthly sales, party statements, CSV & GSTR JSON exports.', hi: 'डे-क्लोज़, मासिक बिक्री, पार्टी स्टेटमेंट और GSTR JSON एक्सपोर्ट।' })}</p>
+                </div>
+              </Link>
+            </Reveal>
+
+            <Reveal delay={180}>
+              <Link to="/privacy-policy" className="bento-card">
+                <div className="bento-media">
+                  <img
+                    src={`${import.meta.env.BASE_URL}assets/security-3d.jpg`}
+                    alt={t({ en: '3D security shield with padlock', hi: '3D सुरक्षा शील्ड और लॉक' })}
+                  />
+                </div>
+                <div className="bento-body">
+                  <span className="bento-tag">{t({ en: 'Offline Privacy', hi: 'ऑफलाइन सुरक्षा' })}</span>
+                  <h3>{t({ en: 'PIN lock & local backups', hi: 'PIN लॉक व लोकल बैकअप' })}</h3>
+                  <p>{t({ en: 'Your records stay on your phone by default with Recycle Bin recovery.', hi: 'आपका पूरा डेटा आपके फोन में सुरक्षित, रीसायकल बिन के साथ।' })}</p>
+                </div>
+              </Link>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
       {/* Browse Official Documentation */}
       <section className="section section-alt">
         <div className="container">
