@@ -185,7 +185,7 @@ export function AboutPage() {
             </div>
 
             <div className="table-wrap" style={{ marginTop: 18 }}>
-              <table className="docs-table">
+              <table className="docs-table kv-table">
                 <tbody>
                   {details.map((row) => {
                     const Icon = row.icon
