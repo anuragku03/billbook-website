@@ -22,8 +22,6 @@ import { DraggableCard } from '../components/DraggableCard'
 import { Reveal } from '../components/Reveal'
 import { InteractivePhonePreview } from '../components/InteractivePhonePreview'
 import { CountUp } from '../components/CountUp'
-import { BillCalculatorDemo } from '../components/BillCalculatorDemo'
-import { HomeSectionNav } from '../components/HomeSectionNav'
 
 const moduleLinks = [
   {
@@ -218,8 +216,6 @@ export function HomePage() {
 
   return (
     <>
-      <HomeSectionNav />
-
       {/* Flagship Fresh Light Editorial Gradient Hero */}
       <section id="hero" className="hero">
         <div className="container hero-grid">
@@ -588,31 +584,6 @@ export function HomePage() {
               </Link>
             </Reveal>
           </div>
-        </div>
-      </section>
-
-      {/* Interactive GST & Bill Demo Calculator */}
-      <section id="calculator" className="section calc-section">
-        <div className="container">
-          <Reveal>
-            <div className="section-header">
-              <span className="pill amber">
-                {t({ en: 'Interactive Preview', hi: 'इंटरएक्टिव प्रीव्यू' })}
-              </span>
-              <h2>
-                {t({ en: 'Try a Live GST & Bill Calculation', hi: 'लाइव GST और बिल कैलकुलेशन आज़माएं' })}
-              </h2>
-              <p>
-                {t({
-                  en: 'Adjust amount, GST rate, and discount to see how BillBook calculates totals for 2-inch thermal receipts.',
-                  hi: 'राशि, GST दर और डिस्काउंट बदलकर देखें BillBook 2-इंच थर्मल बिल का हिसाब कैसे करता है।',
-                })}
-              </p>
-            </div>
-          </Reveal>
-          <Reveal delay={60}>
-            <BillCalculatorDemo />
-          </Reveal>
         </div>
       </section>
 
