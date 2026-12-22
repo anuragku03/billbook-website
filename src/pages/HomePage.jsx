@@ -9,6 +9,7 @@ import {
   Info,
   Lock,
   Mail,
+  Search,
   ShieldCheck,
   Smartphone,
   Sparkles,
@@ -20,16 +21,91 @@ import { TiltCard } from '../components/TiltCard'
 import { DraggableCard } from '../components/DraggableCard'
 import { Reveal } from '../components/Reveal'
 import { InteractivePhonePreview } from '../components/InteractivePhonePreview'
+import { CountUp } from '../components/CountUp'
+import { BillCalculatorDemo } from '../components/BillCalculatorDemo'
+import { HomeSectionNav } from '../components/HomeSectionNav'
 
 const moduleLinks = [
-  { num: '01', id: 'parties-khata', label: { en: 'Parties & Khata', hi: 'पार्टी और खाता' } },
-  { num: '02', id: 'collection-reminders', label: { en: 'Reminders', hi: 'रिमाइंडर' } },
-  { num: '03', id: 'billing-invoicing', label: { en: 'Billing & GST', hi: 'बिलिंग व GST' } },
-  { num: '04', id: 'cashbook', label: { en: 'Cashbook', hi: 'कैशबुक' } },
-  { num: '05', id: 'inventory-services', label: { en: 'Inventory', hi: 'इन्वेंटरी' } },
-  { num: '06', id: 'reports-gst', label: { en: 'Reports', hi: 'रिपोर्ट्स' } },
-  { num: '07', id: 'staff-profile-security', label: { en: 'Staff & Security', hi: 'स्टाफ व सुरक्षा' } },
-  { num: '08', id: 'addons-ecosystem', label: { en: 'Add-Ons', hi: 'ऐड-ऑन' } },
+  {
+    num: '01',
+    id: 'parties-khata',
+    accent: 'green',
+    label: { en: 'Parties & Khata', hi: 'पार्टी और खाता' },
+    summary: {
+      en: 'Manage customer & supplier ledgers, track udhaar balances, payment modes, and instant statements.',
+      hi: 'ग्राहक व सप्लायर खाता, उधार बैलेंस, पेमेंट मोड और तुरंत स्टेटमेंट मैनेज करें।',
+    },
+  },
+  {
+    num: '02',
+    id: 'collection-reminders',
+    accent: 'amber',
+    label: { en: 'Reminders', hi: 'रिमाइंडर' },
+    summary: {
+      en: 'Set due dates and send polite WhatsApp/SMS payment reminders to recover pending balances faster.',
+      hi: 'ड्यू डेट सेट करें और बाकी रकम जल्दी वसूलने के लिए WhatsApp/SMS रिमाइंडर भेजें।',
+    },
+  },
+  {
+    num: '03',
+    id: 'billing-invoicing',
+    accent: 'green',
+    label: { en: 'Billing & GST', hi: 'बिलिंग व GST' },
+    summary: {
+      en: 'Create GST & Non-GST bills, discounts, sale returns, 2-inch Bluetooth thermal print & PDF sharing.',
+      hi: 'GST व Non-GST बिल, डिस्काउंट, सेल रिटर्न, 2-इंच ब्लूटूथ थर्मल प्रिंट और PDF शेयर।',
+    },
+  },
+  {
+    num: '04',
+    id: 'cashbook',
+    accent: 'amber',
+    label: { en: 'Cashbook', hi: 'कैशबुक' },
+    summary: {
+      en: 'Daily Cash In / Cash Out entries with automatic Day-Close balance separated by Cash & Online/UPI.',
+      hi: 'रोज़ की नकद आवक/जावक एंट्री और Cash व Online/UPI के साथ ऑटो डे-क्लोज़ बैलेंस।',
+    },
+  },
+  {
+    num: '05',
+    id: 'inventory-services',
+    accent: 'green',
+    label: { en: 'Inventory', hi: 'इन्वेंटरी' },
+    summary: {
+      en: 'Auto-deduct stock on every sale, manage units, HSN codes, purchase bills & low-stock alerts.',
+      hi: 'हर बिल पर ऑटो स्टॉक कम, यूनिट, HSN कोड, खरीद बिल और लो-स्टॉक अलर्ट।',
+    },
+  },
+  {
+    num: '06',
+    id: 'reports-gst',
+    accent: 'amber',
+    label: { en: 'Reports', hi: 'रिपोर्ट्स' },
+    summary: {
+      en: 'CA-ready GSTR JSON, CSV exports, monthly sales summaries, profit tracking & party statements.',
+      hi: 'CA-रेडी GSTR JSON, CSV एक्सपोर्ट, मासिक बिक्री, प्रॉफ़िट व पार्टी स्टेटमेंट।',
+    },
+  },
+  {
+    num: '07',
+    id: 'staff-profile-security',
+    accent: 'green',
+    label: { en: 'Staff & Security', hi: 'स्टाफ व सुरक्षा' },
+    summary: {
+      en: 'Protect ledgers with a 4-digit App Lock PIN, Recycle Bin recovery, and full JSON backups.',
+      hi: '4-अंकों के PIN लॉक, रीसायकल बिन रिकवरी और पूरे JSON बैकअप से खाता सुरक्षित रखें।',
+    },
+  },
+  {
+    num: '08',
+    id: 'addons-ecosystem',
+    accent: 'amber',
+    label: { en: 'Add-Ons', hi: 'ऐड-ऑन' },
+    summary: {
+      en: 'Voice bill drafting, OCR supplier bill review, business card & multi-language Hinglish support.',
+      hi: 'बोलकर बिल ड्राफ्ट, OCR खरीद बिल रिव्यू, बिज़नेस कार्ड और बहुभाषी Hinglish सपोर्ट।',
+    },
+  },
 ]
 
 const practicalTabs = [
@@ -122,13 +198,30 @@ const practicalTabs = [
 export function HomePage() {
   const { t } = useLanguage()
   const [activeTab, setActiveTab] = useState(0)
+  const [activeModuleId, setActiveModuleId] = useState(moduleLinks[0].id)
+  const [moduleQuery, setModuleQuery] = useState('')
   const activeItem = practicalTabs[activeTab]
   const ActiveIcon = activeItem.icon
 
+  const filteredModules = moduleLinks.filter((m) => {
+    const q = moduleQuery.trim().toLowerCase()
+    if (!q) return true
+    return (
+      m.label.en.toLowerCase().includes(q) ||
+      m.label.hi.toLowerCase().includes(q) ||
+      m.summary.en.toLowerCase().includes(q) ||
+      m.num.includes(q)
+    )
+  })
+  const activeModule =
+    filteredModules.find((m) => m.id === activeModuleId) || filteredModules[0] || moduleLinks[0]
+
   return (
     <>
-      {/* Flagship Deep Emerald 3D Hero */}
-      <section className="hero">
+      <HomeSectionNav />
+
+      {/* Flagship Fresh Light Editorial Gradient Hero */}
+      <section id="hero" className="hero">
         <div className="container hero-grid">
           <div>
             <h1>
@@ -241,57 +334,109 @@ export function HomePage() {
       <div className="container kpi-strip-wrap">
         <div className="kpi-strip">
           <div className="kpi-item">
-            <div className="stat-value">8</div>
+            <div className="stat-value">
+              <CountUp target={8} />
+            </div>
             <div className="stat-label">{t({ en: 'Core Feature Modules', hi: 'मुख्य फीचर मॉड्यूल' })}</div>
           </div>
           <div className="kpi-item">
-            <div className="stat-value">13+</div>
+            <div className="stat-value">
+              <CountUp target={13} suffix="+" />
+            </div>
             <div className="stat-label">{t({ en: 'Documented App Screens', hi: 'डॉक्यूमेंटेड ऐप स्क्रीन्स' })}</div>
           </div>
           <div className="kpi-item">
-            <div className="stat-value">{siteConfig.supportedLanguagesCount}</div>
+            <div className="stat-value">
+              <CountUp target={Number(siteConfig.supportedLanguagesCount) || 10} />
+            </div>
             <div className="stat-label">{t({ en: 'Indian Languages + Hinglish', hi: 'भारतीय भाषाएँ + Hinglish' })}</div>
           </div>
           <div className="kpi-item">
-            <div className="stat-value">3</div>
+            <div className="stat-value">
+              <CountUp target={3} />
+            </div>
             <div className="stat-label">{t({ en: 'Invoice Formats & BT Print', hi: 'इनवॉइस फॉर्मेट व प्रिंट' })}</div>
           </div>
         </div>
       </div>
 
-      {/* Core Modules Quick Strip */}
-      <section className="section" style={{ paddingBottom: 24 }}>
+      {/* Interactive Core Modules Explorer */}
+      <section id="modules" className="section modules-section" style={{ paddingBottom: 24 }}>
         <div className="container">
           <Reveal>
-            <p
-              style={{
-                fontSize: '0.78rem',
-                fontWeight: 800,
-                textTransform: 'uppercase',
-                letterSpacing: '0.08em',
-                color: 'var(--ink-muted)',
-                marginBottom: 12,
-              }}
-            >
-              {t({ en: 'Core App Modules', hi: 'मुख्य ऐप मॉड्यूल' })}
-            </p>
-            <div className="modules-strip">
-              {moduleLinks.map((m) => (
-                <Link key={m.id} to={`/features#${m.id}`} className="module-pill">
-                  <span>{m.num}</span>
-                  {t(m.label)}
-                </Link>
-              ))}
-              <Link to="/features" className="module-pill" style={{ borderColor: 'var(--trust-green)', color: 'var(--trust-green-dark)' }}>
-                {t({ en: 'View all 8 modules →', hi: 'सभी 8 मॉड्यूल देखें →' })}
+            <div className="modules-head-row">
+              <div>
+                <p className="modules-eyebrow">
+                  {t({ en: 'Core App Modules', hi: 'मुख्य ऐप मॉड्यूल' })}
+                </p>
+                <p className="modules-sub">
+                  {t({
+                    en: 'Tap any module pill to preview what it does inside BillBook.',
+                    hi: 'किसी भी मॉड्यूल टैब पर टैप करके उसकी झलक यहीं देखें।',
+                  })}
+                </p>
+              </div>
+              <label className="modules-search" aria-label={t({ en: 'Filter modules', hi: 'मॉड्यूल खोजें' })}>
+                <Search size={14} />
+                <input
+                  type="search"
+                  value={moduleQuery}
+                  onChange={(e) => setModuleQuery(e.target.value)}
+                  placeholder={t({ en: 'Search module...', hi: 'मॉड्यूल खोजें...' })}
+                />
+              </label>
+            </div>
+
+            <div className="modules-strip" role="tablist" aria-label={t({ en: 'App modules', hi: 'ऐप मॉड्यूल' })}>
+              {filteredModules.map((m) => {
+                const isSelected = activeModule.id === m.id
+                return (
+                  <button
+                    key={m.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isSelected}
+                    className={`module-pill interactive${isSelected ? ' active' : ''}`}
+                    onClick={() => setActiveModuleId(m.id)}
+                  >
+                    <span>{m.num}</span>
+                    {t(m.label)}
+                  </button>
+                )
+              })}
+              <Link to="/features" className="module-pill module-pill-all">
+                {t({ en: 'View all 8 →', hi: 'सभी 8 देखें →' })}
               </Link>
             </div>
+
+            {filteredModules.length > 0 ? (
+              <div key={activeModule.id} className={`module-preview-bar ${activeModule.accent}`}>
+                <div className="module-preview-copy">
+                  <span className="module-preview-num">{activeModule.num}</span>
+                  <div>
+                    <strong>{t(activeModule.label)}</strong>
+                    <p>{t(activeModule.summary)}</p>
+                  </div>
+                </div>
+                <Link to={`/features#${activeModule.id}`} className="module-preview-cta">
+                  {t({ en: 'Open details', hi: 'पूरी जानकारी' })}
+                  <ArrowRight size={14} />
+                </Link>
+              </div>
+            ) : (
+              <p className="modules-empty">
+                {t({
+                  en: 'No matching module found. Try "GST", "Khata", or "Stock".',
+                  hi: 'कोई मॉड्यूल नहीं मिला। "GST", "खाता" या "स्टॉक" खोजें।',
+                })}
+              </p>
+            )}
           </Reveal>
         </div>
       </section>
 
       {/* 3D Billing & Thermal Print Showcase */}
-      <section className="section">
+      <section id="billing" className="section">
         <div className="container">
           <Reveal>
             <div className="showcase-split">
@@ -346,7 +491,7 @@ export function HomePage() {
       </section>
 
       {/* Pinterest-Style 3D Visual Showcase Bento */}
-      <section className="section section-alt bento-section">
+      <section id="tour" className="section section-alt bento-section">
         <div className="container">
           <Reveal>
             <div className="section-header">
@@ -446,8 +591,33 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* Interactive GST & Bill Demo Calculator */}
+      <section id="calculator" className="section calc-section">
+        <div className="container">
+          <Reveal>
+            <div className="section-header">
+              <span className="pill amber">
+                {t({ en: 'Interactive Preview', hi: 'इंटरएक्टिव प्रीव्यू' })}
+              </span>
+              <h2>
+                {t({ en: 'Try a Live GST & Bill Calculation', hi: 'लाइव GST और बिल कैलकुलेशन आज़माएं' })}
+              </h2>
+              <p>
+                {t({
+                  en: 'Adjust amount, GST rate, and discount to see how BillBook calculates totals for 2-inch thermal receipts.',
+                  hi: 'राशि, GST दर और डिस्काउंट बदलकर देखें BillBook 2-इंच थर्मल बिल का हिसाब कैसे करता है।',
+                })}
+              </p>
+            </div>
+          </Reveal>
+          <Reveal delay={60}>
+            <BillCalculatorDemo />
+          </Reveal>
+        </div>
+      </section>
+
       {/* Browse Official Documentation */}
-      <section className="section section-alt">
+      <section id="docs" className="section section-alt">
         <div className="container">
           <Reveal>
             <div className="section-header">
@@ -581,7 +751,7 @@ export function HomePage() {
       </section>
 
       {/* Practical for Counter Use — Interactive Tabs Spotlight */}
-      <section className="section section-alt practical-section">
+      <section id="highlights" className="section section-alt practical-section">
         <div className="container">
           <Reveal>
             <div className="section-header practical-header">
