@@ -11,6 +11,7 @@ import {
   Layers,
   Mail,
   Menu,
+  Phone,
   ShieldCheck,
   Smartphone,
   X,
@@ -190,8 +191,8 @@ export function Layout({ children }) {
 
       <footer className="site-footer">
         <div className="container">
-          <div className="footer-cta">
-            <div>
+          <div className="footer-cta-panel">
+            <div className="footer-cta-copy">
               <div className="footer-cta-title">
                 {t({
                   en: 'Explore the complete BillBook / KhataX guide',
@@ -221,44 +222,58 @@ export function Layout({ children }) {
           </div>
 
           <div className="footer-grid">
-            <div>
-              <div className="footer-brand" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-                <span className="brand-badge" style={{ width: 32, height: 32, fontSize: '0.98rem', borderRadius: 9 }} aria-hidden="true">₹</span>
+            <div className="footer-brand-block">
+              <div className="footer-brand">
+                <span className="brand-badge footer-badge" aria-hidden="true">₹</span>
                 <span>{siteConfig.brandName}</span>
               </div>
               <p className="footer-muted">
                 {t({
-                  en: 'Official documentation and information website for the BillBook / KhataX Android application. All billing, ledger, and inventory services operate inside the mobile app.',
-                  hi: 'BillBook / KhataX Android ऐप की आधिकारिक डॉक्यूमेंटेशन और जानकारी वेबसाइट। सभी बिलिंग, खाता और इन्वेंटरी सेवाएं मोबाइल ऐप के अंदर काम करती हैं।',
+                  en: 'Official documentation & info portal for the BillBook / KhataX Android app. All billing, khata, and inventory tools run inside the mobile app.',
+                  hi: 'BillBook / KhataX Android ऐप की आधिकारिक डॉक्यूमेंटेशन वेबसाइट। सभी बिलिंग, खाता और इन्वेंटरी सेवाएं मोबाइल ऐप के अंदर काम करती हैं।',
                 })}
               </p>
             </div>
 
-            <div className="footer-col">
-              <h4>{t({ en: 'Documentation', hi: 'डॉक्यूमेंटेशन' })}</h4>
-              <ul>
-                <li><Link to="/features">{t({ en: 'Features & Services', hi: 'फीचर्स और सेवाएं' })}</Link></li>
-                <li><Link to="/screens">{t({ en: 'Screens Guide', hi: 'स्क्रीन्स गाइड' })}</Link></li>
-                <li><Link to="/usage">{t({ en: 'Usage Guide', hi: 'उपयोग गाइड' })}</Link></li>
-              </ul>
+            <div className="footer-links-pair">
+              <div className="footer-col">
+                <h4>{t({ en: 'Documentation', hi: 'डॉक्यूमेंटेशन' })}</h4>
+                <ul>
+                  <li><Link to="/features">{t({ en: 'Features & Services', hi: 'फीचर्स और सेवाएं' })}</Link></li>
+                  <li><Link to="/screens">{t({ en: 'Screens Guide', hi: 'स्क्रीन्स गाइड' })}</Link></li>
+                  <li><Link to="/usage">{t({ en: 'Usage Guide', hi: 'उपयोग गाइड' })}</Link></li>
+                </ul>
+              </div>
+
+              <div className="footer-col">
+                <h4>{t({ en: 'Company & Legal', hi: 'कंपनी और कानूनी' })}</h4>
+                <ul>
+                  <li><Link to="/about">{t({ en: 'About Us', hi: 'हमारे बारे में' })}</Link></li>
+                  <li><Link to="/privacy-policy">{t({ en: 'Privacy Policy', hi: 'प्राइवेसी पॉलिसी' })}</Link></li>
+                  <li><Link to="/terms">{t({ en: 'Terms & Conditions', hi: 'नियम व शर्तें' })}</Link></li>
+                </ul>
+              </div>
             </div>
 
-            <div className="footer-col">
-              <h4>{t({ en: 'Company & Legal', hi: 'कंपनी और कानूनी' })}</h4>
-              <ul>
-                <li><Link to="/about">{t({ en: 'About Us', hi: 'हमारे बारे में' })}</Link></li>
-                <li><Link to="/privacy-policy">{t({ en: 'Privacy Policy', hi: 'प्राइवेसी पॉलिसी' })}</Link></li>
-                <li><Link to="/terms">{t({ en: 'Terms & Conditions', hi: 'नियम व शर्तें' })}</Link></li>
-              </ul>
-            </div>
-
-            <div className="footer-col">
+            <div className="footer-contact-card">
               <h4>{t({ en: 'Official Contact', hi: 'आधिकारिक संपर्क' })}</h4>
-              <ul>
-                <li><Link to="/contact">{t({ en: 'Contact Page', hi: 'संपर्क पेज' })}</Link></li>
-                <li><a href={`mailto:${siteConfig.supportEmail}`}>{siteConfig.supportEmail}</a></li>
-                <li><span className="footer-muted">{siteConfig.supportPhone}</span></li>
-              </ul>
+              <div className="footer-contact-actions">
+                <a href={`mailto:${siteConfig.supportEmail}`} className="footer-contact-chip">
+                  <Mail size={14} />
+                  <span>{siteConfig.supportEmail}</span>
+                </a>
+                <a
+                  href={`tel:${siteConfig.supportPhone.replace(/\s+/g, '')}`}
+                  className="footer-contact-chip"
+                >
+                  <Phone size={14} />
+                  <span>{siteConfig.supportPhone}</span>
+                </a>
+                <Link to="/contact" className="footer-contact-chip subtle">
+                  <span>{t({ en: 'Open Contact Page', hi: 'संपर्क पेज खोलें' })}</span>
+                  <ArrowRight size={13} />
+                </Link>
+              </div>
             </div>
           </div>
 

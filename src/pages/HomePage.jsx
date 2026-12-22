@@ -567,10 +567,10 @@ export function HomePage() {
       </section>
 
       {/* Practical for Counter Use */}
-      <section className="section section-alt">
+      <section className="section section-alt practical-section">
         <div className="container">
           <Reveal>
-            <div className="section-header">
+            <div className="section-header practical-header">
               <h2>
                 {t({ en: 'What Makes the App Practical for Counter Use', hi: 'दुकान के काउंटर के लिए खास' })}
               </h2>
@@ -582,38 +582,49 @@ export function HomePage() {
               </p>
             </div>
           </Reveal>
-          <div className="grid-4">
-            {[
-              {
-                icon: <WifiOff size={19} />,
-                title: { en: 'Works Offline', hi: 'बिना इंटरनेट काम करे' },
-                text: { en: 'Local database keeps billing and ledgers instant even with zero signal.', hi: 'लोकल डेटाबेस से नेटवर्क के बिना भी तेज़ काम।' },
-              },
-              {
-                icon: <FileText size={19} />,
-                title: { en: 'GST & Non-GST', hi: 'GST और Non-GST' },
-                text: { en: 'Switch bill types, print 2-inch thermal receipts, and export GSTR JSON.', hi: 'बिल प्रकार बदलें, 2-इंच थर्मल प्रिंट और GSTR JSON एक्सपोर्ट।' },
-              },
-              {
-                icon: <ShieldCheck size={19} />,
-                title: { en: 'Data Ownership', hi: 'आपका डेटा आपके पास' },
-                text: { en: 'Export JSON backups anytime, use Recycle Bin, and lock with a 4-digit PIN.', hi: 'कभी भी JSON बैकअप लें, रीसायकल बिन और 4-अंकों का PIN लॉक।' },
-              },
-              {
-                icon: <Sparkles size={19} />,
-                title: { en: 'Voice & OCR', hi: 'बोलकर बिल व OCR' },
-                text: { en: 'Draft bills by speaking or scan supplier purchase bills with OCR review.', hi: 'बोलकर बिल बनाएं या खरीद बिल को OCR से स्कैन करें।' },
-              },
-            ].map((item, idx) => (
-              <Reveal key={idx} delay={idx * 50}>
-                <div className="card paper" style={{ height: '100%' }}>
-                  <div className="icon-box">{item.icon}</div>
+          <Reveal delay={60}>
+            <div className="practical-grid">
+              {[
+                {
+                  num: '01',
+                  icon: <WifiOff size={17} />,
+                  accent: 'green',
+                  title: { en: 'Works Offline', hi: 'बिना इंटरनेट काम करे' },
+                  text: { en: 'Local DB keeps billing & ledgers instant with zero signal.', hi: 'नेटवर्क के बिना भी बिलिंग और खाता एकदम तेज़।' },
+                },
+                {
+                  num: '02',
+                  icon: <FileText size={17} />,
+                  accent: 'amber',
+                  title: { en: 'GST & Non-GST', hi: 'GST और Non-GST' },
+                  text: { en: 'Switch bill types, 2-inch thermal print & GSTR JSON.', hi: 'बिल टाइप बदलें, 2-इंच प्रिंट व GSTR JSON।' },
+                },
+                {
+                  num: '03',
+                  icon: <ShieldCheck size={17} />,
+                  accent: 'green',
+                  title: { en: 'Data Ownership', hi: 'आपका डेटा आपके पास' },
+                  text: { en: 'JSON backups, Recycle Bin & 4-digit App Lock PIN.', hi: 'JSON बैकअप, रीसायकल बिन व 4-अंकों का PIN लॉक।' },
+                },
+                {
+                  num: '04',
+                  icon: <Sparkles size={17} />,
+                  accent: 'amber',
+                  title: { en: 'Voice & OCR', hi: 'बोलकर बिल व OCR' },
+                  text: { en: 'Draft bills by voice or scan supplier bills with OCR.', hi: 'बोलकर बिल बनाएं या खरीद बिल OCR से स्कैन करें।' },
+                },
+              ].map((item) => (
+                <div key={item.num} className="practical-tile">
+                  <div className="practical-tile-top">
+                    <span className={`practical-icon ${item.accent}`}>{item.icon}</span>
+                    <span className="practical-num">{item.num}</span>
+                  </div>
                   <h3>{t(item.title)}</h3>
                   <p>{t(item.text)}</p>
                 </div>
-              </Reveal>
-            ))}
-          </div>
+              ))}
+            </div>
+          </Reveal>
         </div>
       </section>
     </>
