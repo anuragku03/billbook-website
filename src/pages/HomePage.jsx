@@ -675,11 +675,11 @@ export function HomePage() {
       </section>
 
       {/* 3D Privacy & Offline Security Showcase */}
-      <section className="section">
+      <section className="section security-showcase-section">
         <div className="container">
           <Reveal>
             <div className="showcase-split">
-              <TiltCard className="art-3d-frame" maxTilt={6}>
+              <TiltCard className="art-3d-frame security-shield-frame" maxTilt={6}>
                 <img
                   src={`${import.meta.env.BASE_URL}assets/security-3d.jpg`}
                   alt={t({
